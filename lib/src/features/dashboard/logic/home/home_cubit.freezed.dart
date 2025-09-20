@@ -17,9 +17,6 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$HomeState {
   bool get handleLocationAccess => throw _privateConstructorUsedError;
-  Option<Either<ApiException, ProcessedWeatherData>> get weatherForecast =>
-      throw _privateConstructorUsedError;
-  bool get isLoading => throw _privateConstructorUsedError;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -33,10 +30,7 @@ abstract class $HomeStateCopyWith<$Res> {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) then) =
       _$HomeStateCopyWithImpl<$Res, HomeState>;
   @useResult
-  $Res call(
-      {bool handleLocationAccess,
-      Option<Either<ApiException, ProcessedWeatherData>> weatherForecast,
-      bool isLoading});
+  $Res call({bool handleLocationAccess});
 }
 
 /// @nodoc
@@ -55,21 +49,11 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
   @override
   $Res call({
     Object? handleLocationAccess = null,
-    Object? weatherForecast = null,
-    Object? isLoading = null,
   }) {
     return _then(_value.copyWith(
       handleLocationAccess: null == handleLocationAccess
           ? _value.handleLocationAccess
           : handleLocationAccess // ignore: cast_nullable_to_non_nullable
-              as bool,
-      weatherForecast: null == weatherForecast
-          ? _value.weatherForecast
-          : weatherForecast // ignore: cast_nullable_to_non_nullable
-              as Option<Either<ApiException, ProcessedWeatherData>>,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
     ) as $Val);
   }
@@ -83,10 +67,7 @@ abstract class _$$HomeStateImplCopyWith<$Res>
       __$$HomeStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {bool handleLocationAccess,
-      Option<Either<ApiException, ProcessedWeatherData>> weatherForecast,
-      bool isLoading});
+  $Res call({bool handleLocationAccess});
 }
 
 /// @nodoc
@@ -103,21 +84,11 @@ class __$$HomeStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? handleLocationAccess = null,
-    Object? weatherForecast = null,
-    Object? isLoading = null,
   }) {
     return _then(_$HomeStateImpl(
       handleLocationAccess: null == handleLocationAccess
           ? _value.handleLocationAccess
           : handleLocationAccess // ignore: cast_nullable_to_non_nullable
-              as bool,
-      weatherForecast: null == weatherForecast
-          ? _value.weatherForecast
-          : weatherForecast // ignore: cast_nullable_to_non_nullable
-              as Option<Either<ApiException, ProcessedWeatherData>>,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
@@ -126,24 +97,15 @@ class __$$HomeStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$HomeStateImpl implements _HomeState {
-  const _$HomeStateImpl(
-      {this.handleLocationAccess = false,
-      this.weatherForecast = const None(),
-      this.isLoading = false});
+  const _$HomeStateImpl({this.handleLocationAccess = false});
 
   @override
   @JsonKey()
   final bool handleLocationAccess;
-  @override
-  @JsonKey()
-  final Option<Either<ApiException, ProcessedWeatherData>> weatherForecast;
-  @override
-  @JsonKey()
-  final bool isLoading;
 
   @override
   String toString() {
-    return 'HomeState(handleLocationAccess: $handleLocationAccess, weatherForecast: $weatherForecast, isLoading: $isLoading)';
+    return 'HomeState(handleLocationAccess: $handleLocationAccess)';
   }
 
   @override
@@ -152,16 +114,11 @@ class _$HomeStateImpl implements _HomeState {
         (other.runtimeType == runtimeType &&
             other is _$HomeStateImpl &&
             (identical(other.handleLocationAccess, handleLocationAccess) ||
-                other.handleLocationAccess == handleLocationAccess) &&
-            (identical(other.weatherForecast, weatherForecast) ||
-                other.weatherForecast == weatherForecast) &&
-            (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading));
+                other.handleLocationAccess == handleLocationAccess));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, handleLocationAccess, weatherForecast, isLoading);
+  int get hashCode => Object.hash(runtimeType, handleLocationAccess);
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -173,17 +130,10 @@ class _$HomeStateImpl implements _HomeState {
 }
 
 abstract class _HomeState implements HomeState {
-  const factory _HomeState(
-      {final bool handleLocationAccess,
-      final Option<Either<ApiException, ProcessedWeatherData>> weatherForecast,
-      final bool isLoading}) = _$HomeStateImpl;
+  const factory _HomeState({final bool handleLocationAccess}) = _$HomeStateImpl;
 
   @override
   bool get handleLocationAccess;
-  @override
-  Option<Either<ApiException, ProcessedWeatherData>> get weatherForecast;
-  @override
-  bool get isLoading;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.

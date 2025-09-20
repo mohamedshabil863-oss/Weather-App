@@ -2,7 +2,6 @@
 
 import 'package:weather_app/core/extensions/extension.dart';
 import 'package:weather_app/imports_bindings.dart';
-import 'package:weather_app/src/features/dashboard/presentation/screen/home/home_detail_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -15,7 +14,6 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    context.read<HomeCubit>().getWeatherForecast(lat: 10.0159, lon: 76.3419);
   }
 
   @override
