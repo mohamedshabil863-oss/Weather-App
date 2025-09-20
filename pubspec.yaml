@@ -1,0 +1,114 @@
+name: weather_app
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.3 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  #* State Management
+  bloc: ^8.1.2
+  flutter_bloc: ^8.1.3
+
+  #* Core
+  feggy_core: ^1.0.8
+
+  #* Network call handling
+  dio: ^5.3.3
+  internet_connection_checker: ^1.0.0+1
+
+  #* Data class generation
+  freezed_annotation: ^2.4.1
+
+  #* Network image diffrent state handling
+  cached_network_image: ^3.3.1
+
+  #* UI
+  shimmer: ^3.0.0
+  percent_indicator: ^4.2.3
+
+  #* Project deatails
+  package_info_plus: ^5.0.1
+
+  #* Linux
+  device_preview: ^1.2.0
+
+  #* Storage
+  cookie_jar: ^4.0.8
+  dio_cookie_manager: ^3.1.1
+  hydrated_bloc: ^9.1.5
+  path: ^1.9.0
+
+  #* Svg support
+  flutter_svg: ^2.0.10+1
+
+  #* Multiple Language Management
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  #* UI
+  flutter_keyboard_visibility: ^6.0.0
+  in_app_review: ^2.0.9
+
+
+  #* Medias
+  # record: ^5.0.4
+
+  #* Managing Directories
+  path_provider: ^2.1.2
+
+  # Geolocation
+  geolocator: ^13.0.4
+
+
+  #*Permissions
+  permission_handler: ^11.3.0
+
+
+  #* Functional Programing
+  fpdart: ^1.1.0
+
+dependency_overrides:
+  web: any
+  intl: any
+  package_info_plus: any
+
+dev_dependencies:
+  #* code generation
+  build_runner: ^2.4.8
+
+  #* Data Class
+  freezed: ^2.5.8
+  json_serializable: ^6.9.4
+
+  #* for analyse packages
+  very_good_analysis: ^5.1.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/svg/
+    - assets/fonts/
+
+  fonts:
+    - family: Inter-Regular
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+    - family: Inter-Medium
+      fonts:
+        - asset: assets/fonts/Inter-Medium.ttf
+    - family: Inter-Bold
+      fonts:
+        - asset: assets/fonts/Inter-Bold.ttf
+    - family: Inter-SemiBold
+      fonts:
+        - asset: assets/fonts/Inter-SemiBold.ttf
