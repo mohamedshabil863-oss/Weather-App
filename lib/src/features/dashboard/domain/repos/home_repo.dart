@@ -11,5 +11,39 @@ final class HomeRepo {
   //* This variable for store this class object globally
   static HomeRepo? _authRepo;
 
- 
+  ///* A simple methord for user login
+  Future<Either<ApiException, WeatherForecastEntity>> fetchWeatherForcast({
+    required double lat,
+    required double lon,
+  }) async {
+    try {
+      return await Feggy.async(
+        call: Dio().get<dynamic>(
+          ApiUris.forcast,
+          queryParameters: {
+            'lat': lat,
+            'lon': lon,
+            'appid': ApiKeys.weather,
+            'units': 'metric',
+          },
+        ),
+        onSuccess: (res) {
+          if (res.data is Map) {
+            final model = WeatherForecastEntity.fromJson(
+              (res.data as Map).cast(),
+            );
+            return right(model);
+          }
+          return left(const ApiException.notFound());
+        },
+        customHandler: (p0) {
+          return null;
+        },
+      );
+    } on ApiException catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(const ApiException.notFound());
+    }
+  }
 }
