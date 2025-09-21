@@ -6,13 +6,13 @@ part 'home_cubit.freezed.dart';
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(const HomeState());
 
-  
-  Future<void> getWeatherForecast({
-    required double lat,
-    required double lon,
-  }) async {
+  Future<void> getWeatherForecast() async {
     emit(state.copyWith(isLoading: true, weatherForecast: none()));
-    final res = await HomeRepo().fetchWeatherForcast(lat: lat, lon: lon);
+    final position = await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+    final res = await HomeRepo()
+        .fetchWeatherForcast(lat: position.latitude, lon: position.longitude);
 
     final result = res.fold((l) => null, (r) => r);
     final cityName = await LocationService()
@@ -28,6 +28,10 @@ class HomeCubit extends Cubit<HomeState> {
         weatherType:
             getWeatherTypeFromId(result?.current?.weather?.first.id ?? 0),
       ),
+    );
+
+    write(
+      'Processed Temp: ${processedData.todaySummary?.temp}°C, Humidity: ${processedData.todaySummary?.humidity}%, Wind: ${processedData.todaySummary?.windSpeed} km/h, Weather: ${processedData.todaySummary?.weatherType}',
     );
 
     final forecasts = result?.daily ?? [];

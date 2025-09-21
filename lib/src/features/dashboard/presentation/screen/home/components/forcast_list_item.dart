@@ -4,43 +4,37 @@ import 'package:weather_app/src/features/dashboard/presentation/screen/home/home
 class ForcastListItem extends StatelessWidget {
   const ForcastListItem({
     required this.day,
-    required this.icon,
     required this.temp,
+    required this.dailyWeatherSummary,
     super.key,
   });
 
   final String? day;
   final String? temp;
-  final String? icon;
+  final DailyWeatherSummary? dailyWeatherSummary;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.push(const HomeDetailPage()),
+      onTap: () => context.push(
+        HomeDetailPage(dailyWeatherSummary: dailyWeatherSummary, day: day),
+      ),
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.dartOrengeColor,
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Row(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(
-              children: [
-                Text(
-                  'Sunday',
-                  style: AppStyles.text12Px.w600.light,
-                ),
-                5.verticalSpace,
-                Text(
-                  '29',
-                  style: AppStyles.text20Px.w700.light,
-                ),
-              ],
+            Text(
+              day != null ? day!.split(',')[0] : '',
+              style: AppStyles.text12Px.w600.light,
             ),
-            Image.asset(
-              'assets/images/png/thunderstorm.png',
-              height: 35.w,
-              width: 35.w,
+            5.verticalSpace,
+            Text(
+              '$temp°C',
+              style: AppStyles.text14Px.w700.light,
             ),
           ],
         ).pad(10),

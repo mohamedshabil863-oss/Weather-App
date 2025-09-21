@@ -17,7 +17,7 @@ class InfoCard extends StatelessWidget {
         5.verticalSpace,
         Text(
           value ?? '',
-          style: AppStyles.text22Px.w700.light,
+          style: AppStyles.text20Px.w700.light,
         ),
       ],
     );
