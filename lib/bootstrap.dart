@@ -15,6 +15,7 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   );
 
   //* 🏃 for integrate initial widget
+  
   runApp(
     await builder(),
   );

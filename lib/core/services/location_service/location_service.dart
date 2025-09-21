@@ -1,3 +1,4 @@
+
 import 'package:weather_app/imports_bindings.dart';
 
 ///
@@ -58,4 +59,18 @@ class LocationService {
 
     return false;
   }
+
+  //*Handling
+  // Future<List<Placemark>> currentLocation() async {
+  //   try {
+  //     final position = await _getPostion();
+  //     return await placemarkFromCoordinates(position.latitude, position.longitude);
+  //   } catch (e) {
+  //     write('location error is : $e');
+  //     if (_errorMsg == '$e') {
+  //       rethrow;
+  //     }
+  //     throw 'Something went wrong ! please try again later .';
+  //   }
+  // }
 }

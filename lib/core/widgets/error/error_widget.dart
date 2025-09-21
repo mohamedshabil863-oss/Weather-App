@@ -76,7 +76,7 @@ class ErrorUi extends StatefulWidget {
       img: 'assets/images/svg/empty_cart.svg',
       title: 'Your cart is empty',
       buttonTitle: 'Start shopping',
-      onTap: App.navKey.currentContext?.pop,
+      onTap: Feggy.navKey.currentContext?.pop,
     );
   }
 
