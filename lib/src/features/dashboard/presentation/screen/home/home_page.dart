@@ -10,6 +10,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
+  @override
+  void initState() {
+    context.read<HomeCubit>().getWeatherForecast();
+    super.initState();
+  }
+
   final temp = '19';
 
   /// Using ValueNotifier instead of setState

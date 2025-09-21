@@ -16,7 +16,14 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$HomeState {
-  bool get handleLocationAccess => throw _privateConstructorUsedError;
+  Position? get currentPosition => throw _privateConstructorUsedError;
+  Option<Either<ApiException, WeatherForecastEntity>> get weatherForecast =>
+      throw _privateConstructorUsedError;
+  ProcessedWeatherData? get processedWeatherData =>
+      throw _privateConstructorUsedError;
+  List<DailyWeatherSummary>? get dailyWeatherSummary =>
+      throw _privateConstructorUsedError;
+  bool get isLoading => throw _privateConstructorUsedError;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -30,7 +37,12 @@ abstract class $HomeStateCopyWith<$Res> {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) then) =
       _$HomeStateCopyWithImpl<$Res, HomeState>;
   @useResult
-  $Res call({bool handleLocationAccess});
+  $Res call(
+      {Position? currentPosition,
+      Option<Either<ApiException, WeatherForecastEntity>> weatherForecast,
+      ProcessedWeatherData? processedWeatherData,
+      List<DailyWeatherSummary>? dailyWeatherSummary,
+      bool isLoading});
 }
 
 /// @nodoc
@@ -48,12 +60,32 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? handleLocationAccess = null,
+    Object? currentPosition = freezed,
+    Object? weatherForecast = null,
+    Object? processedWeatherData = freezed,
+    Object? dailyWeatherSummary = freezed,
+    Object? isLoading = null,
   }) {
     return _then(_value.copyWith(
-      handleLocationAccess: null == handleLocationAccess
-          ? _value.handleLocationAccess
-          : handleLocationAccess // ignore: cast_nullable_to_non_nullable
+      currentPosition: freezed == currentPosition
+          ? _value.currentPosition
+          : currentPosition // ignore: cast_nullable_to_non_nullable
+              as Position?,
+      weatherForecast: null == weatherForecast
+          ? _value.weatherForecast
+          : weatherForecast // ignore: cast_nullable_to_non_nullable
+              as Option<Either<ApiException, WeatherForecastEntity>>,
+      processedWeatherData: freezed == processedWeatherData
+          ? _value.processedWeatherData
+          : processedWeatherData // ignore: cast_nullable_to_non_nullable
+              as ProcessedWeatherData?,
+      dailyWeatherSummary: freezed == dailyWeatherSummary
+          ? _value.dailyWeatherSummary
+          : dailyWeatherSummary // ignore: cast_nullable_to_non_nullable
+              as List<DailyWeatherSummary>?,
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
     ) as $Val);
   }
@@ -67,7 +99,12 @@ abstract class _$$HomeStateImplCopyWith<$Res>
       __$$HomeStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool handleLocationAccess});
+  $Res call(
+      {Position? currentPosition,
+      Option<Either<ApiException, WeatherForecastEntity>> weatherForecast,
+      ProcessedWeatherData? processedWeatherData,
+      List<DailyWeatherSummary>? dailyWeatherSummary,
+      bool isLoading});
 }
 
 /// @nodoc
@@ -83,12 +120,32 @@ class __$$HomeStateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? handleLocationAccess = null,
+    Object? currentPosition = freezed,
+    Object? weatherForecast = null,
+    Object? processedWeatherData = freezed,
+    Object? dailyWeatherSummary = freezed,
+    Object? isLoading = null,
   }) {
     return _then(_$HomeStateImpl(
-      handleLocationAccess: null == handleLocationAccess
-          ? _value.handleLocationAccess
-          : handleLocationAccess // ignore: cast_nullable_to_non_nullable
+      currentPosition: freezed == currentPosition
+          ? _value.currentPosition
+          : currentPosition // ignore: cast_nullable_to_non_nullable
+              as Position?,
+      weatherForecast: null == weatherForecast
+          ? _value.weatherForecast
+          : weatherForecast // ignore: cast_nullable_to_non_nullable
+              as Option<Either<ApiException, WeatherForecastEntity>>,
+      processedWeatherData: freezed == processedWeatherData
+          ? _value.processedWeatherData
+          : processedWeatherData // ignore: cast_nullable_to_non_nullable
+              as ProcessedWeatherData?,
+      dailyWeatherSummary: freezed == dailyWeatherSummary
+          ? _value._dailyWeatherSummary
+          : dailyWeatherSummary // ignore: cast_nullable_to_non_nullable
+              as List<DailyWeatherSummary>?,
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
@@ -97,15 +154,39 @@ class __$$HomeStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$HomeStateImpl implements _HomeState {
-  const _$HomeStateImpl({this.handleLocationAccess = false});
+  const _$HomeStateImpl(
+      {this.currentPosition,
+      this.weatherForecast = const None(),
+      this.processedWeatherData,
+      final List<DailyWeatherSummary>? dailyWeatherSummary,
+      this.isLoading = false})
+      : _dailyWeatherSummary = dailyWeatherSummary;
+
+  @override
+  final Position? currentPosition;
+  @override
+  @JsonKey()
+  final Option<Either<ApiException, WeatherForecastEntity>> weatherForecast;
+  @override
+  final ProcessedWeatherData? processedWeatherData;
+  final List<DailyWeatherSummary>? _dailyWeatherSummary;
+  @override
+  List<DailyWeatherSummary>? get dailyWeatherSummary {
+    final value = _dailyWeatherSummary;
+    if (value == null) return null;
+    if (_dailyWeatherSummary is EqualUnmodifiableListView)
+      return _dailyWeatherSummary;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   @JsonKey()
-  final bool handleLocationAccess;
+  final bool isLoading;
 
   @override
   String toString() {
-    return 'HomeState(handleLocationAccess: $handleLocationAccess)';
+    return 'HomeState(currentPosition: $currentPosition, weatherForecast: $weatherForecast, processedWeatherData: $processedWeatherData, dailyWeatherSummary: $dailyWeatherSummary, isLoading: $isLoading)';
   }
 
   @override
@@ -113,12 +194,26 @@ class _$HomeStateImpl implements _HomeState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$HomeStateImpl &&
-            (identical(other.handleLocationAccess, handleLocationAccess) ||
-                other.handleLocationAccess == handleLocationAccess));
+            (identical(other.currentPosition, currentPosition) ||
+                other.currentPosition == currentPosition) &&
+            (identical(other.weatherForecast, weatherForecast) ||
+                other.weatherForecast == weatherForecast) &&
+            (identical(other.processedWeatherData, processedWeatherData) ||
+                other.processedWeatherData == processedWeatherData) &&
+            const DeepCollectionEquality()
+                .equals(other._dailyWeatherSummary, _dailyWeatherSummary) &&
+            (identical(other.isLoading, isLoading) ||
+                other.isLoading == isLoading));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, handleLocationAccess);
+  int get hashCode => Object.hash(
+      runtimeType,
+      currentPosition,
+      weatherForecast,
+      processedWeatherData,
+      const DeepCollectionEquality().hash(_dailyWeatherSummary),
+      isLoading);
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -130,10 +225,23 @@ class _$HomeStateImpl implements _HomeState {
 }
 
 abstract class _HomeState implements HomeState {
-  const factory _HomeState({final bool handleLocationAccess}) = _$HomeStateImpl;
+  const factory _HomeState(
+      {final Position? currentPosition,
+      final Option<Either<ApiException, WeatherForecastEntity>> weatherForecast,
+      final ProcessedWeatherData? processedWeatherData,
+      final List<DailyWeatherSummary>? dailyWeatherSummary,
+      final bool isLoading}) = _$HomeStateImpl;
 
   @override
-  bool get handleLocationAccess;
+  Position? get currentPosition;
+  @override
+  Option<Either<ApiException, WeatherForecastEntity>> get weatherForecast;
+  @override
+  ProcessedWeatherData? get processedWeatherData;
+  @override
+  List<DailyWeatherSummary>? get dailyWeatherSummary;
+  @override
+  bool get isLoading;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.

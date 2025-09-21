@@ -4,10 +4,8 @@ class ProcessedWeatherData {
 
   ProcessedWeatherData({
     this.cityName,
-    this.currentForecast,
-    this.dailySummaries,
+    this.todaySummary,
   });
   final String? cityName;
-  final ListElement? currentForecast;
-  final List<DailyWeatherSummary>? dailySummaries;
+  final DailyWeatherSummary? todaySummary;
 }

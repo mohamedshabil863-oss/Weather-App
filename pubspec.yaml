@@ -47,6 +47,8 @@ dependencies:
   hydrated_bloc: ^9.1.5
   path: ^1.9.0
 
+  geocoding: ^3.0.0
+
   #* Svg support
   flutter_svg: ^2.0.10+1
 
