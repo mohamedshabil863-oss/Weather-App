@@ -1,11 +1,12 @@
-
 import 'package:weather_app/imports_bindings.dart';
 
 ///* Store colors using this application
 @immutable
 abstract class AppColors {
   //*Theme primary color
-  static const Color primaryColorF1AE49 = Color(0xff079930);
+  static const Color primaryColor = Color.fromARGB(255, 27, 27, 27);
+  static const Color secondaryColor = Color(0xfffaab00);
+  static const Color dartOrengeColor = Color(0xffdb7202);
   static const Color disableColorC7C3BE = Color(0xffC7C3BE);
   static const Color grey8A8A8A = Color(0xff8A8A8A);
   static const Color borderColorE5E3DE = Color(0xffE5E3DE);
@@ -25,7 +26,7 @@ abstract class AppColors {
   static const Color green079930 = Color(0xff079930);
   static const Color blue437FFF = Color(0xff437FFF);
   static const Color dividerC1C6CC = Color(0xffC1C6CC);
-    static const Color orangeE98B00 = Color(0xffE98B00);
-    static const Color polylineColor = Color(0xff52BC6F);
-    static const Color deepTealColor = Color(0xff005F73);
+  static const Color orangeE98B00 = Color(0xffE98B00);
+  static const Color polylineColor = Color(0xff52BC6F);
+  static const Color deepTealColor = Color(0xff005F73);
 }
