@@ -96,7 +96,6 @@ flutter:
   generate: true
 
   assets:
-    - assets/images/svg/
     - assets/images/png/
     - assets/fonts/
 
