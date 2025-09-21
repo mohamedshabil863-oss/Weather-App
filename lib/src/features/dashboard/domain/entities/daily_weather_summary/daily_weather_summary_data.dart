@@ -1,16 +1,16 @@
 import 'package:weather_app/imports_bindings.dart';
 
-class DailyWeatherSummary { // Keep hourly data for detail screen
+class DailyWeatherSummary {
   DailyWeatherSummary({
-    this.day,
-    this.minTemp,
-    this.maxTemp,
-    this.iconCode,
-    this.hourlyDetails,
+    this.temp,
+    this.humidity,
+    this.windSpeed,
+    this.weatherType,
+    this.pressure,
   });
-  final String? day;
-  final int? minTemp;
-  final int? maxTemp;
-  final String? iconCode;
-  final List<ListElement>? hourlyDetails;
+  final num? temp;
+  final num? humidity;
+  final num? windSpeed;
+  final num? pressure;
+  final WeatherType? weatherType;
 }

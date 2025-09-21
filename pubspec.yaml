@@ -38,6 +38,8 @@ dependencies:
   #* Project deatails
   package_info_plus: ^5.0.1
 
+  geocoding: ^3.0.0
+
   #* Linux
   device_preview: ^1.2.0
 

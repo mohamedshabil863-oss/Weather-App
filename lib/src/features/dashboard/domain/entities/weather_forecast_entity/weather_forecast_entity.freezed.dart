@@ -21,16 +21,18 @@ WeatherForecastEntity _$WeatherForecastEntityFromJson(
 
 /// @nodoc
 mixin _$WeatherForecastEntity {
-  @JsonKey(name: 'cod')
-  String? get cod => throw _privateConstructorUsedError;
-  @JsonKey(name: 'message')
-  int? get message => throw _privateConstructorUsedError;
-  @JsonKey(name: 'cnt')
-  int? get cnt => throw _privateConstructorUsedError;
-  @JsonKey(name: 'list')
-  List<ListElement>? get list => throw _privateConstructorUsedError;
-  @JsonKey(name: 'city')
-  City? get city => throw _privateConstructorUsedError;
+  @JsonKey(name: 'lat')
+  double? get lat => throw _privateConstructorUsedError;
+  @JsonKey(name: 'lon')
+  double? get lon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezone')
+  String? get timezone => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezone_offset')
+  int? get timezoneOffset => throw _privateConstructorUsedError;
+  @JsonKey(name: 'current')
+  Current? get current => throw _privateConstructorUsedError;
+  @JsonKey(name: 'daily')
+  List<Daily>? get daily => throw _privateConstructorUsedError;
 
   /// Serializes this WeatherForecastEntity to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -49,13 +51,14 @@ abstract class $WeatherForecastEntityCopyWith<$Res> {
       _$WeatherForecastEntityCopyWithImpl<$Res, WeatherForecastEntity>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'cod') String? cod,
-      @JsonKey(name: 'message') int? message,
-      @JsonKey(name: 'cnt') int? cnt,
-      @JsonKey(name: 'list') List<ListElement>? list,
-      @JsonKey(name: 'city') City? city});
+      {@JsonKey(name: 'lat') double? lat,
+      @JsonKey(name: 'lon') double? lon,
+      @JsonKey(name: 'timezone') String? timezone,
+      @JsonKey(name: 'timezone_offset') int? timezoneOffset,
+      @JsonKey(name: 'current') Current? current,
+      @JsonKey(name: 'daily') List<Daily>? daily});
 
-  $CityCopyWith<$Res>? get city;
+  $CurrentCopyWith<$Res>? get current;
 }
 
 /// @nodoc
@@ -74,33 +77,38 @@ class _$WeatherForecastEntityCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? cod = freezed,
-    Object? message = freezed,
-    Object? cnt = freezed,
-    Object? list = freezed,
-    Object? city = freezed,
+    Object? lat = freezed,
+    Object? lon = freezed,
+    Object? timezone = freezed,
+    Object? timezoneOffset = freezed,
+    Object? current = freezed,
+    Object? daily = freezed,
   }) {
     return _then(_value.copyWith(
-      cod: freezed == cod
-          ? _value.cod
-          : cod // ignore: cast_nullable_to_non_nullable
+      lat: freezed == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double?,
+      lon: freezed == lon
+          ? _value.lon
+          : lon // ignore: cast_nullable_to_non_nullable
+              as double?,
+      timezone: freezed == timezone
+          ? _value.timezone
+          : timezone // ignore: cast_nullable_to_non_nullable
               as String?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
+      timezoneOffset: freezed == timezoneOffset
+          ? _value.timezoneOffset
+          : timezoneOffset // ignore: cast_nullable_to_non_nullable
               as int?,
-      cnt: freezed == cnt
-          ? _value.cnt
-          : cnt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      list: freezed == list
-          ? _value.list
-          : list // ignore: cast_nullable_to_non_nullable
-              as List<ListElement>?,
-      city: freezed == city
-          ? _value.city
-          : city // ignore: cast_nullable_to_non_nullable
-              as City?,
+      current: freezed == current
+          ? _value.current
+          : current // ignore: cast_nullable_to_non_nullable
+              as Current?,
+      daily: freezed == daily
+          ? _value.daily
+          : daily // ignore: cast_nullable_to_non_nullable
+              as List<Daily>?,
     ) as $Val);
   }
 
@@ -108,13 +116,13 @@ class _$WeatherForecastEntityCopyWithImpl<$Res,
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $CityCopyWith<$Res>? get city {
-    if (_value.city == null) {
+  $CurrentCopyWith<$Res>? get current {
+    if (_value.current == null) {
       return null;
     }
 
-    return $CityCopyWith<$Res>(_value.city!, (value) {
-      return _then(_value.copyWith(city: value) as $Val);
+    return $CurrentCopyWith<$Res>(_value.current!, (value) {
+      return _then(_value.copyWith(current: value) as $Val);
     });
   }
 }
@@ -129,14 +137,15 @@ abstract class _$$WeatherForecastEntityImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'cod') String? cod,
-      @JsonKey(name: 'message') int? message,
-      @JsonKey(name: 'cnt') int? cnt,
-      @JsonKey(name: 'list') List<ListElement>? list,
-      @JsonKey(name: 'city') City? city});
+      {@JsonKey(name: 'lat') double? lat,
+      @JsonKey(name: 'lon') double? lon,
+      @JsonKey(name: 'timezone') String? timezone,
+      @JsonKey(name: 'timezone_offset') int? timezoneOffset,
+      @JsonKey(name: 'current') Current? current,
+      @JsonKey(name: 'daily') List<Daily>? daily});
 
   @override
-  $CityCopyWith<$Res>? get city;
+  $CurrentCopyWith<$Res>? get current;
 }
 
 /// @nodoc
@@ -153,33 +162,38 @@ class __$$WeatherForecastEntityImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? cod = freezed,
-    Object? message = freezed,
-    Object? cnt = freezed,
-    Object? list = freezed,
-    Object? city = freezed,
+    Object? lat = freezed,
+    Object? lon = freezed,
+    Object? timezone = freezed,
+    Object? timezoneOffset = freezed,
+    Object? current = freezed,
+    Object? daily = freezed,
   }) {
     return _then(_$WeatherForecastEntityImpl(
-      cod: freezed == cod
-          ? _value.cod
-          : cod // ignore: cast_nullable_to_non_nullable
+      lat: freezed == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double?,
+      lon: freezed == lon
+          ? _value.lon
+          : lon // ignore: cast_nullable_to_non_nullable
+              as double?,
+      timezone: freezed == timezone
+          ? _value.timezone
+          : timezone // ignore: cast_nullable_to_non_nullable
               as String?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
+      timezoneOffset: freezed == timezoneOffset
+          ? _value.timezoneOffset
+          : timezoneOffset // ignore: cast_nullable_to_non_nullable
               as int?,
-      cnt: freezed == cnt
-          ? _value.cnt
-          : cnt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      list: freezed == list
-          ? _value._list
-          : list // ignore: cast_nullable_to_non_nullable
-              as List<ListElement>?,
-      city: freezed == city
-          ? _value.city
-          : city // ignore: cast_nullable_to_non_nullable
-              as City?,
+      current: freezed == current
+          ? _value.current
+          : current // ignore: cast_nullable_to_non_nullable
+              as Current?,
+      daily: freezed == daily
+          ? _value._daily
+          : daily // ignore: cast_nullable_to_non_nullable
+              as List<Daily>?,
     ));
   }
 }
@@ -188,43 +202,46 @@ class __$$WeatherForecastEntityImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$WeatherForecastEntityImpl implements _WeatherForecastEntity {
   const _$WeatherForecastEntityImpl(
-      {@JsonKey(name: 'cod') this.cod,
-      @JsonKey(name: 'message') this.message,
-      @JsonKey(name: 'cnt') this.cnt,
-      @JsonKey(name: 'list') final List<ListElement>? list,
-      @JsonKey(name: 'city') this.city})
-      : _list = list;
+      {@JsonKey(name: 'lat') this.lat,
+      @JsonKey(name: 'lon') this.lon,
+      @JsonKey(name: 'timezone') this.timezone,
+      @JsonKey(name: 'timezone_offset') this.timezoneOffset,
+      @JsonKey(name: 'current') this.current,
+      @JsonKey(name: 'daily') final List<Daily>? daily})
+      : _daily = daily;
 
   factory _$WeatherForecastEntityImpl.fromJson(Map<String, dynamic> json) =>
       _$$WeatherForecastEntityImplFromJson(json);
 
   @override
-  @JsonKey(name: 'cod')
-  final String? cod;
+  @JsonKey(name: 'lat')
+  final double? lat;
   @override
-  @JsonKey(name: 'message')
-  final int? message;
+  @JsonKey(name: 'lon')
+  final double? lon;
   @override
-  @JsonKey(name: 'cnt')
-  final int? cnt;
-  final List<ListElement>? _list;
+  @JsonKey(name: 'timezone')
+  final String? timezone;
   @override
-  @JsonKey(name: 'list')
-  List<ListElement>? get list {
-    final value = _list;
+  @JsonKey(name: 'timezone_offset')
+  final int? timezoneOffset;
+  @override
+  @JsonKey(name: 'current')
+  final Current? current;
+  final List<Daily>? _daily;
+  @override
+  @JsonKey(name: 'daily')
+  List<Daily>? get daily {
+    final value = _daily;
     if (value == null) return null;
-    if (_list is EqualUnmodifiableListView) return _list;
+    if (_daily is EqualUnmodifiableListView) return _daily;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(value);
   }
 
   @override
-  @JsonKey(name: 'city')
-  final City? city;
-
-  @override
   String toString() {
-    return 'WeatherForecastEntity(cod: $cod, message: $message, cnt: $cnt, list: $list, city: $city)';
+    return 'WeatherForecastEntity(lat: $lat, lon: $lon, timezone: $timezone, timezoneOffset: $timezoneOffset, current: $current, daily: $daily)';
   }
 
   @override
@@ -232,17 +249,20 @@ class _$WeatherForecastEntityImpl implements _WeatherForecastEntity {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$WeatherForecastEntityImpl &&
-            (identical(other.cod, cod) || other.cod == cod) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.cnt, cnt) || other.cnt == cnt) &&
-            const DeepCollectionEquality().equals(other._list, _list) &&
-            (identical(other.city, city) || other.city == city));
+            (identical(other.lat, lat) || other.lat == lat) &&
+            (identical(other.lon, lon) || other.lon == lon) &&
+            (identical(other.timezone, timezone) ||
+                other.timezone == timezone) &&
+            (identical(other.timezoneOffset, timezoneOffset) ||
+                other.timezoneOffset == timezoneOffset) &&
+            (identical(other.current, current) || other.current == current) &&
+            const DeepCollectionEquality().equals(other._daily, _daily));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, cod, message, cnt,
-      const DeepCollectionEquality().hash(_list), city);
+  int get hashCode => Object.hash(runtimeType, lat, lon, timezone,
+      timezoneOffset, current, const DeepCollectionEquality().hash(_daily));
 
   /// Create a copy of WeatherForecastEntity
   /// with the given fields replaced by the non-null parameter values.
@@ -263,30 +283,35 @@ class _$WeatherForecastEntityImpl implements _WeatherForecastEntity {
 
 abstract class _WeatherForecastEntity implements WeatherForecastEntity {
   const factory _WeatherForecastEntity(
-      {@JsonKey(name: 'cod') final String? cod,
-      @JsonKey(name: 'message') final int? message,
-      @JsonKey(name: 'cnt') final int? cnt,
-      @JsonKey(name: 'list') final List<ListElement>? list,
-      @JsonKey(name: 'city') final City? city}) = _$WeatherForecastEntityImpl;
+          {@JsonKey(name: 'lat') final double? lat,
+          @JsonKey(name: 'lon') final double? lon,
+          @JsonKey(name: 'timezone') final String? timezone,
+          @JsonKey(name: 'timezone_offset') final int? timezoneOffset,
+          @JsonKey(name: 'current') final Current? current,
+          @JsonKey(name: 'daily') final List<Daily>? daily}) =
+      _$WeatherForecastEntityImpl;
 
   factory _WeatherForecastEntity.fromJson(Map<String, dynamic> json) =
       _$WeatherForecastEntityImpl.fromJson;
 
   @override
-  @JsonKey(name: 'cod')
-  String? get cod;
+  @JsonKey(name: 'lat')
+  double? get lat;
   @override
-  @JsonKey(name: 'message')
-  int? get message;
+  @JsonKey(name: 'lon')
+  double? get lon;
   @override
-  @JsonKey(name: 'cnt')
-  int? get cnt;
+  @JsonKey(name: 'timezone')
+  String? get timezone;
   @override
-  @JsonKey(name: 'list')
-  List<ListElement>? get list;
+  @JsonKey(name: 'timezone_offset')
+  int? get timezoneOffset;
   @override
-  @JsonKey(name: 'city')
-  City? get city;
+  @JsonKey(name: 'current')
+  Current? get current;
+  @override
+  @JsonKey(name: 'daily')
+  List<Daily>? get daily;
 
   /// Create a copy of WeatherForecastEntity
   /// with the given fields replaced by the non-null parameter values.
@@ -296,104 +321,106 @@ abstract class _WeatherForecastEntity implements WeatherForecastEntity {
       get copyWith => throw _privateConstructorUsedError;
 }
 
-City _$CityFromJson(Map<String, dynamic> json) {
-  return _City.fromJson(json);
+Current _$CurrentFromJson(Map<String, dynamic> json) {
+  return _Current.fromJson(json);
 }
 
 /// @nodoc
-mixin _$City {
-  @JsonKey(name: 'id')
-  int? get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'name')
-  String? get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'coord')
-  Coord? get coord => throw _privateConstructorUsedError;
-  @JsonKey(name: 'country')
-  String? get country => throw _privateConstructorUsedError;
-  @JsonKey(name: 'population')
-  int? get population => throw _privateConstructorUsedError;
-  @JsonKey(name: 'timezone')
-  int? get timezone => throw _privateConstructorUsedError;
+mixin _$Current {
+  @JsonKey(name: 'dt')
+  int? get dt => throw _privateConstructorUsedError;
   @JsonKey(name: 'sunrise')
   int? get sunrise => throw _privateConstructorUsedError;
   @JsonKey(name: 'sunset')
   int? get sunset => throw _privateConstructorUsedError;
+  @JsonKey(name: 'temp')
+  double? get temp => throw _privateConstructorUsedError;
+  @JsonKey(name: 'feels_like')
+  double? get feelsLike => throw _privateConstructorUsedError;
+  @JsonKey(name: 'pressure')
+  int? get pressure => throw _privateConstructorUsedError;
+  @JsonKey(name: 'humidity')
+  int? get humidity => throw _privateConstructorUsedError;
+  @JsonKey(name: 'dew_point')
+  double? get dewPoint => throw _privateConstructorUsedError;
+  @JsonKey(name: 'uvi')
+  int? get uvi => throw _privateConstructorUsedError;
+  @JsonKey(name: 'clouds')
+  int? get clouds => throw _privateConstructorUsedError;
+  @JsonKey(name: 'visibility')
+  int? get visibility => throw _privateConstructorUsedError;
+  @JsonKey(name: 'wind_speed')
+  double? get windSpeed => throw _privateConstructorUsedError;
+  @JsonKey(name: 'wind_deg')
+  int? get windDeg => throw _privateConstructorUsedError;
+  @JsonKey(name: 'weather')
+  List<Weather>? get weather => throw _privateConstructorUsedError;
 
-  /// Serializes this City to a JSON map.
+  /// Serializes this Current to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of City
+  /// Create a copy of Current
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $CityCopyWith<City> get copyWith => throw _privateConstructorUsedError;
+  $CurrentCopyWith<Current> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $CityCopyWith<$Res> {
-  factory $CityCopyWith(City value, $Res Function(City) then) =
-      _$CityCopyWithImpl<$Res, City>;
+abstract class $CurrentCopyWith<$Res> {
+  factory $CurrentCopyWith(Current value, $Res Function(Current) then) =
+      _$CurrentCopyWithImpl<$Res, Current>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'id') int? id,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'coord') Coord? coord,
-      @JsonKey(name: 'country') String? country,
-      @JsonKey(name: 'population') int? population,
-      @JsonKey(name: 'timezone') int? timezone,
+      {@JsonKey(name: 'dt') int? dt,
       @JsonKey(name: 'sunrise') int? sunrise,
-      @JsonKey(name: 'sunset') int? sunset});
-
-  $CoordCopyWith<$Res>? get coord;
+      @JsonKey(name: 'sunset') int? sunset,
+      @JsonKey(name: 'temp') double? temp,
+      @JsonKey(name: 'feels_like') double? feelsLike,
+      @JsonKey(name: 'pressure') int? pressure,
+      @JsonKey(name: 'humidity') int? humidity,
+      @JsonKey(name: 'dew_point') double? dewPoint,
+      @JsonKey(name: 'uvi') int? uvi,
+      @JsonKey(name: 'clouds') int? clouds,
+      @JsonKey(name: 'visibility') int? visibility,
+      @JsonKey(name: 'wind_speed') double? windSpeed,
+      @JsonKey(name: 'wind_deg') int? windDeg,
+      @JsonKey(name: 'weather') List<Weather>? weather});
 }
 
 /// @nodoc
-class _$CityCopyWithImpl<$Res, $Val extends City>
-    implements $CityCopyWith<$Res> {
-  _$CityCopyWithImpl(this._value, this._then);
+class _$CurrentCopyWithImpl<$Res, $Val extends Current>
+    implements $CurrentCopyWith<$Res> {
+  _$CurrentCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of City
+  /// Create a copy of Current
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
-    Object? name = freezed,
-    Object? coord = freezed,
-    Object? country = freezed,
-    Object? population = freezed,
-    Object? timezone = freezed,
+    Object? dt = freezed,
     Object? sunrise = freezed,
     Object? sunset = freezed,
+    Object? temp = freezed,
+    Object? feelsLike = freezed,
+    Object? pressure = freezed,
+    Object? humidity = freezed,
+    Object? dewPoint = freezed,
+    Object? uvi = freezed,
+    Object? clouds = freezed,
+    Object? visibility = freezed,
+    Object? windSpeed = freezed,
+    Object? windDeg = freezed,
+    Object? weather = freezed,
   }) {
     return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      coord: freezed == coord
-          ? _value.coord
-          : coord // ignore: cast_nullable_to_non_nullable
-              as Coord?,
-      country: freezed == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
-              as String?,
-      population: freezed == population
-          ? _value.population
-          : population // ignore: cast_nullable_to_non_nullable
-              as int?,
-      timezone: freezed == timezone
-          ? _value.timezone
-          : timezone // ignore: cast_nullable_to_non_nullable
+      dt: freezed == dt
+          ? _value.dt
+          : dt // ignore: cast_nullable_to_non_nullable
               as int?,
       sunrise: freezed == sunrise
           ? _value.sunrise
@@ -403,90 +430,110 @@ class _$CityCopyWithImpl<$Res, $Val extends City>
           ? _value.sunset
           : sunset // ignore: cast_nullable_to_non_nullable
               as int?,
+      temp: freezed == temp
+          ? _value.temp
+          : temp // ignore: cast_nullable_to_non_nullable
+              as double?,
+      feelsLike: freezed == feelsLike
+          ? _value.feelsLike
+          : feelsLike // ignore: cast_nullable_to_non_nullable
+              as double?,
+      pressure: freezed == pressure
+          ? _value.pressure
+          : pressure // ignore: cast_nullable_to_non_nullable
+              as int?,
+      humidity: freezed == humidity
+          ? _value.humidity
+          : humidity // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dewPoint: freezed == dewPoint
+          ? _value.dewPoint
+          : dewPoint // ignore: cast_nullable_to_non_nullable
+              as double?,
+      uvi: freezed == uvi
+          ? _value.uvi
+          : uvi // ignore: cast_nullable_to_non_nullable
+              as int?,
+      clouds: freezed == clouds
+          ? _value.clouds
+          : clouds // ignore: cast_nullable_to_non_nullable
+              as int?,
+      visibility: freezed == visibility
+          ? _value.visibility
+          : visibility // ignore: cast_nullable_to_non_nullable
+              as int?,
+      windSpeed: freezed == windSpeed
+          ? _value.windSpeed
+          : windSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windDeg: freezed == windDeg
+          ? _value.windDeg
+          : windDeg // ignore: cast_nullable_to_non_nullable
+              as int?,
+      weather: freezed == weather
+          ? _value.weather
+          : weather // ignore: cast_nullable_to_non_nullable
+              as List<Weather>?,
     ) as $Val);
-  }
-
-  /// Create a copy of City
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CoordCopyWith<$Res>? get coord {
-    if (_value.coord == null) {
-      return null;
-    }
-
-    return $CoordCopyWith<$Res>(_value.coord!, (value) {
-      return _then(_value.copyWith(coord: value) as $Val);
-    });
   }
 }
 
 /// @nodoc
-abstract class _$$CityImplCopyWith<$Res> implements $CityCopyWith<$Res> {
-  factory _$$CityImplCopyWith(
-          _$CityImpl value, $Res Function(_$CityImpl) then) =
-      __$$CityImplCopyWithImpl<$Res>;
+abstract class _$$CurrentImplCopyWith<$Res> implements $CurrentCopyWith<$Res> {
+  factory _$$CurrentImplCopyWith(
+          _$CurrentImpl value, $Res Function(_$CurrentImpl) then) =
+      __$$CurrentImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'id') int? id,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'coord') Coord? coord,
-      @JsonKey(name: 'country') String? country,
-      @JsonKey(name: 'population') int? population,
-      @JsonKey(name: 'timezone') int? timezone,
+      {@JsonKey(name: 'dt') int? dt,
       @JsonKey(name: 'sunrise') int? sunrise,
-      @JsonKey(name: 'sunset') int? sunset});
-
-  @override
-  $CoordCopyWith<$Res>? get coord;
+      @JsonKey(name: 'sunset') int? sunset,
+      @JsonKey(name: 'temp') double? temp,
+      @JsonKey(name: 'feels_like') double? feelsLike,
+      @JsonKey(name: 'pressure') int? pressure,
+      @JsonKey(name: 'humidity') int? humidity,
+      @JsonKey(name: 'dew_point') double? dewPoint,
+      @JsonKey(name: 'uvi') int? uvi,
+      @JsonKey(name: 'clouds') int? clouds,
+      @JsonKey(name: 'visibility') int? visibility,
+      @JsonKey(name: 'wind_speed') double? windSpeed,
+      @JsonKey(name: 'wind_deg') int? windDeg,
+      @JsonKey(name: 'weather') List<Weather>? weather});
 }
 
 /// @nodoc
-class __$$CityImplCopyWithImpl<$Res>
-    extends _$CityCopyWithImpl<$Res, _$CityImpl>
-    implements _$$CityImplCopyWith<$Res> {
-  __$$CityImplCopyWithImpl(_$CityImpl _value, $Res Function(_$CityImpl) _then)
+class __$$CurrentImplCopyWithImpl<$Res>
+    extends _$CurrentCopyWithImpl<$Res, _$CurrentImpl>
+    implements _$$CurrentImplCopyWith<$Res> {
+  __$$CurrentImplCopyWithImpl(
+      _$CurrentImpl _value, $Res Function(_$CurrentImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of City
+  /// Create a copy of Current
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
-    Object? name = freezed,
-    Object? coord = freezed,
-    Object? country = freezed,
-    Object? population = freezed,
-    Object? timezone = freezed,
+    Object? dt = freezed,
     Object? sunrise = freezed,
     Object? sunset = freezed,
+    Object? temp = freezed,
+    Object? feelsLike = freezed,
+    Object? pressure = freezed,
+    Object? humidity = freezed,
+    Object? dewPoint = freezed,
+    Object? uvi = freezed,
+    Object? clouds = freezed,
+    Object? visibility = freezed,
+    Object? windSpeed = freezed,
+    Object? windDeg = freezed,
+    Object? weather = freezed,
   }) {
-    return _then(_$CityImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      coord: freezed == coord
-          ? _value.coord
-          : coord // ignore: cast_nullable_to_non_nullable
-              as Coord?,
-      country: freezed == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
-              as String?,
-      population: freezed == population
-          ? _value.population
-          : population // ignore: cast_nullable_to_non_nullable
-              as int?,
-      timezone: freezed == timezone
-          ? _value.timezone
-          : timezone // ignore: cast_nullable_to_non_nullable
+    return _then(_$CurrentImpl(
+      dt: freezed == dt
+          ? _value.dt
+          : dt // ignore: cast_nullable_to_non_nullable
               as int?,
       sunrise: freezed == sunrise
           ? _value.sunrise
@@ -496,641 +543,116 @@ class __$$CityImplCopyWithImpl<$Res>
           ? _value.sunset
           : sunset // ignore: cast_nullable_to_non_nullable
               as int?,
+      temp: freezed == temp
+          ? _value.temp
+          : temp // ignore: cast_nullable_to_non_nullable
+              as double?,
+      feelsLike: freezed == feelsLike
+          ? _value.feelsLike
+          : feelsLike // ignore: cast_nullable_to_non_nullable
+              as double?,
+      pressure: freezed == pressure
+          ? _value.pressure
+          : pressure // ignore: cast_nullable_to_non_nullable
+              as int?,
+      humidity: freezed == humidity
+          ? _value.humidity
+          : humidity // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dewPoint: freezed == dewPoint
+          ? _value.dewPoint
+          : dewPoint // ignore: cast_nullable_to_non_nullable
+              as double?,
+      uvi: freezed == uvi
+          ? _value.uvi
+          : uvi // ignore: cast_nullable_to_non_nullable
+              as int?,
+      clouds: freezed == clouds
+          ? _value.clouds
+          : clouds // ignore: cast_nullable_to_non_nullable
+              as int?,
+      visibility: freezed == visibility
+          ? _value.visibility
+          : visibility // ignore: cast_nullable_to_non_nullable
+              as int?,
+      windSpeed: freezed == windSpeed
+          ? _value.windSpeed
+          : windSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windDeg: freezed == windDeg
+          ? _value.windDeg
+          : windDeg // ignore: cast_nullable_to_non_nullable
+              as int?,
+      weather: freezed == weather
+          ? _value._weather
+          : weather // ignore: cast_nullable_to_non_nullable
+              as List<Weather>?,
     ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$CityImpl implements _City {
-  const _$CityImpl(
-      {@JsonKey(name: 'id') this.id,
-      @JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'coord') this.coord,
-      @JsonKey(name: 'country') this.country,
-      @JsonKey(name: 'population') this.population,
-      @JsonKey(name: 'timezone') this.timezone,
+class _$CurrentImpl implements _Current {
+  const _$CurrentImpl(
+      {@JsonKey(name: 'dt') this.dt,
       @JsonKey(name: 'sunrise') this.sunrise,
-      @JsonKey(name: 'sunset') this.sunset});
+      @JsonKey(name: 'sunset') this.sunset,
+      @JsonKey(name: 'temp') this.temp,
+      @JsonKey(name: 'feels_like') this.feelsLike,
+      @JsonKey(name: 'pressure') this.pressure,
+      @JsonKey(name: 'humidity') this.humidity,
+      @JsonKey(name: 'dew_point') this.dewPoint,
+      @JsonKey(name: 'uvi') this.uvi,
+      @JsonKey(name: 'clouds') this.clouds,
+      @JsonKey(name: 'visibility') this.visibility,
+      @JsonKey(name: 'wind_speed') this.windSpeed,
+      @JsonKey(name: 'wind_deg') this.windDeg,
+      @JsonKey(name: 'weather') final List<Weather>? weather})
+      : _weather = weather;
 
-  factory _$CityImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CityImplFromJson(json);
+  factory _$CurrentImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CurrentImplFromJson(json);
 
   @override
-  @JsonKey(name: 'id')
-  final int? id;
-  @override
-  @JsonKey(name: 'name')
-  final String? name;
-  @override
-  @JsonKey(name: 'coord')
-  final Coord? coord;
-  @override
-  @JsonKey(name: 'country')
-  final String? country;
-  @override
-  @JsonKey(name: 'population')
-  final int? population;
-  @override
-  @JsonKey(name: 'timezone')
-  final int? timezone;
+  @JsonKey(name: 'dt')
+  final int? dt;
   @override
   @JsonKey(name: 'sunrise')
   final int? sunrise;
   @override
   @JsonKey(name: 'sunset')
   final int? sunset;
-
   @override
-  String toString() {
-    return 'City(id: $id, name: $name, coord: $coord, country: $country, population: $population, timezone: $timezone, sunrise: $sunrise, sunset: $sunset)';
-  }
-
+  @JsonKey(name: 'temp')
+  final double? temp;
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CityImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.coord, coord) || other.coord == coord) &&
-            (identical(other.country, country) || other.country == country) &&
-            (identical(other.population, population) ||
-                other.population == population) &&
-            (identical(other.timezone, timezone) ||
-                other.timezone == timezone) &&
-            (identical(other.sunrise, sunrise) || other.sunrise == sunrise) &&
-            (identical(other.sunset, sunset) || other.sunset == sunset));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(name: 'feels_like')
+  final double? feelsLike;
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, coord, country,
-      population, timezone, sunrise, sunset);
-
-  /// Create a copy of City
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(name: 'pressure')
+  final int? pressure;
   @override
-  @pragma('vm:prefer-inline')
-  _$$CityImplCopyWith<_$CityImpl> get copyWith =>
-      __$$CityImplCopyWithImpl<_$CityImpl>(this, _$identity);
-
+  @JsonKey(name: 'humidity')
+  final int? humidity;
   @override
-  Map<String, dynamic> toJson() {
-    return _$$CityImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _City implements City {
-  const factory _City(
-      {@JsonKey(name: 'id') final int? id,
-      @JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'coord') final Coord? coord,
-      @JsonKey(name: 'country') final String? country,
-      @JsonKey(name: 'population') final int? population,
-      @JsonKey(name: 'timezone') final int? timezone,
-      @JsonKey(name: 'sunrise') final int? sunrise,
-      @JsonKey(name: 'sunset') final int? sunset}) = _$CityImpl;
-
-  factory _City.fromJson(Map<String, dynamic> json) = _$CityImpl.fromJson;
-
+  @JsonKey(name: 'dew_point')
+  final double? dewPoint;
   @override
-  @JsonKey(name: 'id')
-  int? get id;
+  @JsonKey(name: 'uvi')
+  final int? uvi;
   @override
-  @JsonKey(name: 'name')
-  String? get name;
-  @override
-  @JsonKey(name: 'coord')
-  Coord? get coord;
-  @override
-  @JsonKey(name: 'country')
-  String? get country;
-  @override
-  @JsonKey(name: 'population')
-  int? get population;
-  @override
-  @JsonKey(name: 'timezone')
-  int? get timezone;
-  @override
-  @JsonKey(name: 'sunrise')
-  int? get sunrise;
-  @override
-  @JsonKey(name: 'sunset')
-  int? get sunset;
-
-  /// Create a copy of City
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CityImplCopyWith<_$CityImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Coord _$CoordFromJson(Map<String, dynamic> json) {
-  return _Coord.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Coord {
-  @JsonKey(name: 'lat')
-  double? get lat => throw _privateConstructorUsedError;
-  @JsonKey(name: 'lon')
-  double? get lon => throw _privateConstructorUsedError;
-
-  /// Serializes this Coord to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Coord
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CoordCopyWith<Coord> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $CoordCopyWith<$Res> {
-  factory $CoordCopyWith(Coord value, $Res Function(Coord) then) =
-      _$CoordCopyWithImpl<$Res, Coord>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'lat') double? lat, @JsonKey(name: 'lon') double? lon});
-}
-
-/// @nodoc
-class _$CoordCopyWithImpl<$Res, $Val extends Coord>
-    implements $CoordCopyWith<$Res> {
-  _$CoordCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Coord
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? lat = freezed,
-    Object? lon = freezed,
-  }) {
-    return _then(_value.copyWith(
-      lat: freezed == lat
-          ? _value.lat
-          : lat // ignore: cast_nullable_to_non_nullable
-              as double?,
-      lon: freezed == lon
-          ? _value.lon
-          : lon // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$CoordImplCopyWith<$Res> implements $CoordCopyWith<$Res> {
-  factory _$$CoordImplCopyWith(
-          _$CoordImpl value, $Res Function(_$CoordImpl) then) =
-      __$$CoordImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'lat') double? lat, @JsonKey(name: 'lon') double? lon});
-}
-
-/// @nodoc
-class __$$CoordImplCopyWithImpl<$Res>
-    extends _$CoordCopyWithImpl<$Res, _$CoordImpl>
-    implements _$$CoordImplCopyWith<$Res> {
-  __$$CoordImplCopyWithImpl(
-      _$CoordImpl _value, $Res Function(_$CoordImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Coord
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? lat = freezed,
-    Object? lon = freezed,
-  }) {
-    return _then(_$CoordImpl(
-      lat: freezed == lat
-          ? _value.lat
-          : lat // ignore: cast_nullable_to_non_nullable
-              as double?,
-      lon: freezed == lon
-          ? _value.lon
-          : lon // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$CoordImpl implements _Coord {
-  const _$CoordImpl(
-      {@JsonKey(name: 'lat') this.lat, @JsonKey(name: 'lon') this.lon});
-
-  factory _$CoordImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CoordImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'lat')
-  final double? lat;
-  @override
-  @JsonKey(name: 'lon')
-  final double? lon;
-
-  @override
-  String toString() {
-    return 'Coord(lat: $lat, lon: $lon)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CoordImpl &&
-            (identical(other.lat, lat) || other.lat == lat) &&
-            (identical(other.lon, lon) || other.lon == lon));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, lat, lon);
-
-  /// Create a copy of Coord
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CoordImplCopyWith<_$CoordImpl> get copyWith =>
-      __$$CoordImplCopyWithImpl<_$CoordImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CoordImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Coord implements Coord {
-  const factory _Coord(
-      {@JsonKey(name: 'lat') final double? lat,
-      @JsonKey(name: 'lon') final double? lon}) = _$CoordImpl;
-
-  factory _Coord.fromJson(Map<String, dynamic> json) = _$CoordImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'lat')
-  double? get lat;
-  @override
-  @JsonKey(name: 'lon')
-  double? get lon;
-
-  /// Create a copy of Coord
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CoordImplCopyWith<_$CoordImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-ListElement _$ListElementFromJson(Map<String, dynamic> json) {
-  return _ListElement.fromJson(json);
-}
-
-/// @nodoc
-mixin _$ListElement {
-  @JsonKey(name: 'dt')
-  int? get dt => throw _privateConstructorUsedError;
-  @JsonKey(name: 'main')
-  Main? get main => throw _privateConstructorUsedError;
-  @JsonKey(name: 'weather')
-  List<Weather>? get weather => throw _privateConstructorUsedError;
   @JsonKey(name: 'clouds')
-  Clouds? get clouds => throw _privateConstructorUsedError;
-  @JsonKey(name: 'wind')
-  Wind? get wind => throw _privateConstructorUsedError;
+  final int? clouds;
+  @override
   @JsonKey(name: 'visibility')
-  int? get visibility => throw _privateConstructorUsedError;
-  @JsonKey(name: 'pop')
-  double? get pop => throw _privateConstructorUsedError;
-  @JsonKey(name: 'rain')
-  Rain? get rain => throw _privateConstructorUsedError;
-  @JsonKey(name: 'sys')
-  Sys? get sys => throw _privateConstructorUsedError;
-  @JsonKey(name: 'dt_txt')
-  String? get dtTxt => throw _privateConstructorUsedError;
-
-  /// Serializes this ListElement to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ListElementCopyWith<ListElement> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $ListElementCopyWith<$Res> {
-  factory $ListElementCopyWith(
-          ListElement value, $Res Function(ListElement) then) =
-      _$ListElementCopyWithImpl<$Res, ListElement>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'dt') int? dt,
-      @JsonKey(name: 'main') Main? main,
-      @JsonKey(name: 'weather') List<Weather>? weather,
-      @JsonKey(name: 'clouds') Clouds? clouds,
-      @JsonKey(name: 'wind') Wind? wind,
-      @JsonKey(name: 'visibility') int? visibility,
-      @JsonKey(name: 'pop') double? pop,
-      @JsonKey(name: 'rain') Rain? rain,
-      @JsonKey(name: 'sys') Sys? sys,
-      @JsonKey(name: 'dt_txt') String? dtTxt});
-
-  $MainCopyWith<$Res>? get main;
-  $CloudsCopyWith<$Res>? get clouds;
-  $WindCopyWith<$Res>? get wind;
-  $RainCopyWith<$Res>? get rain;
-  $SysCopyWith<$Res>? get sys;
-}
-
-/// @nodoc
-class _$ListElementCopyWithImpl<$Res, $Val extends ListElement>
-    implements $ListElementCopyWith<$Res> {
-  _$ListElementCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
+  final int? visibility;
   @override
-  $Res call({
-    Object? dt = freezed,
-    Object? main = freezed,
-    Object? weather = freezed,
-    Object? clouds = freezed,
-    Object? wind = freezed,
-    Object? visibility = freezed,
-    Object? pop = freezed,
-    Object? rain = freezed,
-    Object? sys = freezed,
-    Object? dtTxt = freezed,
-  }) {
-    return _then(_value.copyWith(
-      dt: freezed == dt
-          ? _value.dt
-          : dt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      main: freezed == main
-          ? _value.main
-          : main // ignore: cast_nullable_to_non_nullable
-              as Main?,
-      weather: freezed == weather
-          ? _value.weather
-          : weather // ignore: cast_nullable_to_non_nullable
-              as List<Weather>?,
-      clouds: freezed == clouds
-          ? _value.clouds
-          : clouds // ignore: cast_nullable_to_non_nullable
-              as Clouds?,
-      wind: freezed == wind
-          ? _value.wind
-          : wind // ignore: cast_nullable_to_non_nullable
-              as Wind?,
-      visibility: freezed == visibility
-          ? _value.visibility
-          : visibility // ignore: cast_nullable_to_non_nullable
-              as int?,
-      pop: freezed == pop
-          ? _value.pop
-          : pop // ignore: cast_nullable_to_non_nullable
-              as double?,
-      rain: freezed == rain
-          ? _value.rain
-          : rain // ignore: cast_nullable_to_non_nullable
-              as Rain?,
-      sys: freezed == sys
-          ? _value.sys
-          : sys // ignore: cast_nullable_to_non_nullable
-              as Sys?,
-      dtTxt: freezed == dtTxt
-          ? _value.dtTxt
-          : dtTxt // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
-  }
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(name: 'wind_speed')
+  final double? windSpeed;
   @override
-  @pragma('vm:prefer-inline')
-  $MainCopyWith<$Res>? get main {
-    if (_value.main == null) {
-      return null;
-    }
-
-    return $MainCopyWith<$Res>(_value.main!, (value) {
-      return _then(_value.copyWith(main: value) as $Val);
-    });
-  }
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CloudsCopyWith<$Res>? get clouds {
-    if (_value.clouds == null) {
-      return null;
-    }
-
-    return $CloudsCopyWith<$Res>(_value.clouds!, (value) {
-      return _then(_value.copyWith(clouds: value) as $Val);
-    });
-  }
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $WindCopyWith<$Res>? get wind {
-    if (_value.wind == null) {
-      return null;
-    }
-
-    return $WindCopyWith<$Res>(_value.wind!, (value) {
-      return _then(_value.copyWith(wind: value) as $Val);
-    });
-  }
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $RainCopyWith<$Res>? get rain {
-    if (_value.rain == null) {
-      return null;
-    }
-
-    return $RainCopyWith<$Res>(_value.rain!, (value) {
-      return _then(_value.copyWith(rain: value) as $Val);
-    });
-  }
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $SysCopyWith<$Res>? get sys {
-    if (_value.sys == null) {
-      return null;
-    }
-
-    return $SysCopyWith<$Res>(_value.sys!, (value) {
-      return _then(_value.copyWith(sys: value) as $Val);
-    });
-  }
-}
-
-/// @nodoc
-abstract class _$$ListElementImplCopyWith<$Res>
-    implements $ListElementCopyWith<$Res> {
-  factory _$$ListElementImplCopyWith(
-          _$ListElementImpl value, $Res Function(_$ListElementImpl) then) =
-      __$$ListElementImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'dt') int? dt,
-      @JsonKey(name: 'main') Main? main,
-      @JsonKey(name: 'weather') List<Weather>? weather,
-      @JsonKey(name: 'clouds') Clouds? clouds,
-      @JsonKey(name: 'wind') Wind? wind,
-      @JsonKey(name: 'visibility') int? visibility,
-      @JsonKey(name: 'pop') double? pop,
-      @JsonKey(name: 'rain') Rain? rain,
-      @JsonKey(name: 'sys') Sys? sys,
-      @JsonKey(name: 'dt_txt') String? dtTxt});
-
-  @override
-  $MainCopyWith<$Res>? get main;
-  @override
-  $CloudsCopyWith<$Res>? get clouds;
-  @override
-  $WindCopyWith<$Res>? get wind;
-  @override
-  $RainCopyWith<$Res>? get rain;
-  @override
-  $SysCopyWith<$Res>? get sys;
-}
-
-/// @nodoc
-class __$$ListElementImplCopyWithImpl<$Res>
-    extends _$ListElementCopyWithImpl<$Res, _$ListElementImpl>
-    implements _$$ListElementImplCopyWith<$Res> {
-  __$$ListElementImplCopyWithImpl(
-      _$ListElementImpl _value, $Res Function(_$ListElementImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? dt = freezed,
-    Object? main = freezed,
-    Object? weather = freezed,
-    Object? clouds = freezed,
-    Object? wind = freezed,
-    Object? visibility = freezed,
-    Object? pop = freezed,
-    Object? rain = freezed,
-    Object? sys = freezed,
-    Object? dtTxt = freezed,
-  }) {
-    return _then(_$ListElementImpl(
-      dt: freezed == dt
-          ? _value.dt
-          : dt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      main: freezed == main
-          ? _value.main
-          : main // ignore: cast_nullable_to_non_nullable
-              as Main?,
-      weather: freezed == weather
-          ? _value._weather
-          : weather // ignore: cast_nullable_to_non_nullable
-              as List<Weather>?,
-      clouds: freezed == clouds
-          ? _value.clouds
-          : clouds // ignore: cast_nullable_to_non_nullable
-              as Clouds?,
-      wind: freezed == wind
-          ? _value.wind
-          : wind // ignore: cast_nullable_to_non_nullable
-              as Wind?,
-      visibility: freezed == visibility
-          ? _value.visibility
-          : visibility // ignore: cast_nullable_to_non_nullable
-              as int?,
-      pop: freezed == pop
-          ? _value.pop
-          : pop // ignore: cast_nullable_to_non_nullable
-              as double?,
-      rain: freezed == rain
-          ? _value.rain
-          : rain // ignore: cast_nullable_to_non_nullable
-              as Rain?,
-      sys: freezed == sys
-          ? _value.sys
-          : sys // ignore: cast_nullable_to_non_nullable
-              as Sys?,
-      dtTxt: freezed == dtTxt
-          ? _value.dtTxt
-          : dtTxt // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$ListElementImpl implements _ListElement {
-  const _$ListElementImpl(
-      {@JsonKey(name: 'dt') this.dt,
-      @JsonKey(name: 'main') this.main,
-      @JsonKey(name: 'weather') final List<Weather>? weather,
-      @JsonKey(name: 'clouds') this.clouds,
-      @JsonKey(name: 'wind') this.wind,
-      @JsonKey(name: 'visibility') this.visibility,
-      @JsonKey(name: 'pop') this.pop,
-      @JsonKey(name: 'rain') this.rain,
-      @JsonKey(name: 'sys') this.sys,
-      @JsonKey(name: 'dt_txt') this.dtTxt})
-      : _weather = weather;
-
-  factory _$ListElementImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ListElementImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'dt')
-  final int? dt;
-  @override
-  @JsonKey(name: 'main')
-  final Main? main;
+  @JsonKey(name: 'wind_deg')
+  final int? windDeg;
   final List<Weather>? _weather;
   @override
   @JsonKey(name: 'weather')
@@ -1143,48 +665,35 @@ class _$ListElementImpl implements _ListElement {
   }
 
   @override
-  @JsonKey(name: 'clouds')
-  final Clouds? clouds;
-  @override
-  @JsonKey(name: 'wind')
-  final Wind? wind;
-  @override
-  @JsonKey(name: 'visibility')
-  final int? visibility;
-  @override
-  @JsonKey(name: 'pop')
-  final double? pop;
-  @override
-  @JsonKey(name: 'rain')
-  final Rain? rain;
-  @override
-  @JsonKey(name: 'sys')
-  final Sys? sys;
-  @override
-  @JsonKey(name: 'dt_txt')
-  final String? dtTxt;
-
-  @override
   String toString() {
-    return 'ListElement(dt: $dt, main: $main, weather: $weather, clouds: $clouds, wind: $wind, visibility: $visibility, pop: $pop, rain: $rain, sys: $sys, dtTxt: $dtTxt)';
+    return 'Current(dt: $dt, sunrise: $sunrise, sunset: $sunset, temp: $temp, feelsLike: $feelsLike, pressure: $pressure, humidity: $humidity, dewPoint: $dewPoint, uvi: $uvi, clouds: $clouds, visibility: $visibility, windSpeed: $windSpeed, windDeg: $windDeg, weather: $weather)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ListElementImpl &&
+            other is _$CurrentImpl &&
             (identical(other.dt, dt) || other.dt == dt) &&
-            (identical(other.main, main) || other.main == main) &&
-            const DeepCollectionEquality().equals(other._weather, _weather) &&
+            (identical(other.sunrise, sunrise) || other.sunrise == sunrise) &&
+            (identical(other.sunset, sunset) || other.sunset == sunset) &&
+            (identical(other.temp, temp) || other.temp == temp) &&
+            (identical(other.feelsLike, feelsLike) ||
+                other.feelsLike == feelsLike) &&
+            (identical(other.pressure, pressure) ||
+                other.pressure == pressure) &&
+            (identical(other.humidity, humidity) ||
+                other.humidity == humidity) &&
+            (identical(other.dewPoint, dewPoint) ||
+                other.dewPoint == dewPoint) &&
+            (identical(other.uvi, uvi) || other.uvi == uvi) &&
             (identical(other.clouds, clouds) || other.clouds == clouds) &&
-            (identical(other.wind, wind) || other.wind == wind) &&
             (identical(other.visibility, visibility) ||
                 other.visibility == visibility) &&
-            (identical(other.pop, pop) || other.pop == pop) &&
-            (identical(other.rain, rain) || other.rain == rain) &&
-            (identical(other.sys, sys) || other.sys == sys) &&
-            (identical(other.dtTxt, dtTxt) || other.dtTxt == dtTxt));
+            (identical(other.windSpeed, windSpeed) ||
+                other.windSpeed == windSpeed) &&
+            (identical(other.windDeg, windDeg) || other.windDeg == windDeg) &&
+            const DeepCollectionEquality().equals(other._weather, _weather));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1192,540 +701,64 @@ class _$ListElementImpl implements _ListElement {
   int get hashCode => Object.hash(
       runtimeType,
       dt,
-      main,
-      const DeepCollectionEquality().hash(_weather),
+      sunrise,
+      sunset,
+      temp,
+      feelsLike,
+      pressure,
+      humidity,
+      dewPoint,
+      uvi,
       clouds,
-      wind,
       visibility,
-      pop,
-      rain,
-      sys,
-      dtTxt);
+      windSpeed,
+      windDeg,
+      const DeepCollectionEquality().hash(_weather));
 
-  /// Create a copy of ListElement
+  /// Create a copy of Current
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$ListElementImplCopyWith<_$ListElementImpl> get copyWith =>
-      __$$ListElementImplCopyWithImpl<_$ListElementImpl>(this, _$identity);
+  _$$CurrentImplCopyWith<_$CurrentImpl> get copyWith =>
+      __$$CurrentImplCopyWithImpl<_$CurrentImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ListElementImplToJson(
+    return _$$CurrentImplToJson(
       this,
     );
   }
 }
 
-abstract class _ListElement implements ListElement {
-  const factory _ListElement(
+abstract class _Current implements Current {
+  const factory _Current(
       {@JsonKey(name: 'dt') final int? dt,
-      @JsonKey(name: 'main') final Main? main,
-      @JsonKey(name: 'weather') final List<Weather>? weather,
-      @JsonKey(name: 'clouds') final Clouds? clouds,
-      @JsonKey(name: 'wind') final Wind? wind,
+      @JsonKey(name: 'sunrise') final int? sunrise,
+      @JsonKey(name: 'sunset') final int? sunset,
+      @JsonKey(name: 'temp') final double? temp,
+      @JsonKey(name: 'feels_like') final double? feelsLike,
+      @JsonKey(name: 'pressure') final int? pressure,
+      @JsonKey(name: 'humidity') final int? humidity,
+      @JsonKey(name: 'dew_point') final double? dewPoint,
+      @JsonKey(name: 'uvi') final int? uvi,
+      @JsonKey(name: 'clouds') final int? clouds,
       @JsonKey(name: 'visibility') final int? visibility,
-      @JsonKey(name: 'pop') final double? pop,
-      @JsonKey(name: 'rain') final Rain? rain,
-      @JsonKey(name: 'sys') final Sys? sys,
-      @JsonKey(name: 'dt_txt') final String? dtTxt}) = _$ListElementImpl;
+      @JsonKey(name: 'wind_speed') final double? windSpeed,
+      @JsonKey(name: 'wind_deg') final int? windDeg,
+      @JsonKey(name: 'weather') final List<Weather>? weather}) = _$CurrentImpl;
 
-  factory _ListElement.fromJson(Map<String, dynamic> json) =
-      _$ListElementImpl.fromJson;
+  factory _Current.fromJson(Map<String, dynamic> json) = _$CurrentImpl.fromJson;
 
   @override
   @JsonKey(name: 'dt')
   int? get dt;
   @override
-  @JsonKey(name: 'main')
-  Main? get main;
+  @JsonKey(name: 'sunrise')
+  int? get sunrise;
   @override
-  @JsonKey(name: 'weather')
-  List<Weather>? get weather;
-  @override
-  @JsonKey(name: 'clouds')
-  Clouds? get clouds;
-  @override
-  @JsonKey(name: 'wind')
-  Wind? get wind;
-  @override
-  @JsonKey(name: 'visibility')
-  int? get visibility;
-  @override
-  @JsonKey(name: 'pop')
-  double? get pop;
-  @override
-  @JsonKey(name: 'rain')
-  Rain? get rain;
-  @override
-  @JsonKey(name: 'sys')
-  Sys? get sys;
-  @override
-  @JsonKey(name: 'dt_txt')
-  String? get dtTxt;
-
-  /// Create a copy of ListElement
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ListElementImplCopyWith<_$ListElementImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Clouds _$CloudsFromJson(Map<String, dynamic> json) {
-  return _Clouds.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Clouds {
-  @JsonKey(name: 'all')
-  int? get all => throw _privateConstructorUsedError;
-
-  /// Serializes this Clouds to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Clouds
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $CloudsCopyWith<Clouds> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $CloudsCopyWith<$Res> {
-  factory $CloudsCopyWith(Clouds value, $Res Function(Clouds) then) =
-      _$CloudsCopyWithImpl<$Res, Clouds>;
-  @useResult
-  $Res call({@JsonKey(name: 'all') int? all});
-}
-
-/// @nodoc
-class _$CloudsCopyWithImpl<$Res, $Val extends Clouds>
-    implements $CloudsCopyWith<$Res> {
-  _$CloudsCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Clouds
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? all = freezed,
-  }) {
-    return _then(_value.copyWith(
-      all: freezed == all
-          ? _value.all
-          : all // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$CloudsImplCopyWith<$Res> implements $CloudsCopyWith<$Res> {
-  factory _$$CloudsImplCopyWith(
-          _$CloudsImpl value, $Res Function(_$CloudsImpl) then) =
-      __$$CloudsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({@JsonKey(name: 'all') int? all});
-}
-
-/// @nodoc
-class __$$CloudsImplCopyWithImpl<$Res>
-    extends _$CloudsCopyWithImpl<$Res, _$CloudsImpl>
-    implements _$$CloudsImplCopyWith<$Res> {
-  __$$CloudsImplCopyWithImpl(
-      _$CloudsImpl _value, $Res Function(_$CloudsImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Clouds
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? all = freezed,
-  }) {
-    return _then(_$CloudsImpl(
-      all: freezed == all
-          ? _value.all
-          : all // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$CloudsImpl implements _Clouds {
-  const _$CloudsImpl({@JsonKey(name: 'all') this.all});
-
-  factory _$CloudsImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CloudsImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'all')
-  final int? all;
-
-  @override
-  String toString() {
-    return 'Clouds(all: $all)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CloudsImpl &&
-            (identical(other.all, all) || other.all == all));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, all);
-
-  /// Create a copy of Clouds
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CloudsImplCopyWith<_$CloudsImpl> get copyWith =>
-      __$$CloudsImplCopyWithImpl<_$CloudsImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$CloudsImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Clouds implements Clouds {
-  const factory _Clouds({@JsonKey(name: 'all') final int? all}) = _$CloudsImpl;
-
-  factory _Clouds.fromJson(Map<String, dynamic> json) = _$CloudsImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'all')
-  int? get all;
-
-  /// Create a copy of Clouds
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CloudsImplCopyWith<_$CloudsImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Main _$MainFromJson(Map<String, dynamic> json) {
-  return _Main.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Main {
-  @JsonKey(name: 'temp')
-  double? get temp => throw _privateConstructorUsedError;
-  @JsonKey(name: 'feels_like')
-  double? get feelsLike => throw _privateConstructorUsedError;
-  @JsonKey(name: 'temp_min')
-  double? get tempMin => throw _privateConstructorUsedError;
-  @JsonKey(name: 'temp_max')
-  double? get tempMax => throw _privateConstructorUsedError;
-  @JsonKey(name: 'pressure')
-  int? get pressure => throw _privateConstructorUsedError;
-  @JsonKey(name: 'sea_level')
-  int? get seaLevel => throw _privateConstructorUsedError;
-  @JsonKey(name: 'grnd_level')
-  int? get grndLevel => throw _privateConstructorUsedError;
-  @JsonKey(name: 'humidity')
-  int? get humidity => throw _privateConstructorUsedError;
-  @JsonKey(name: 'temp_kf')
-  double? get tempKf => throw _privateConstructorUsedError;
-
-  /// Serializes this Main to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Main
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $MainCopyWith<Main> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $MainCopyWith<$Res> {
-  factory $MainCopyWith(Main value, $Res Function(Main) then) =
-      _$MainCopyWithImpl<$Res, Main>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'temp') double? temp,
-      @JsonKey(name: 'feels_like') double? feelsLike,
-      @JsonKey(name: 'temp_min') double? tempMin,
-      @JsonKey(name: 'temp_max') double? tempMax,
-      @JsonKey(name: 'pressure') int? pressure,
-      @JsonKey(name: 'sea_level') int? seaLevel,
-      @JsonKey(name: 'grnd_level') int? grndLevel,
-      @JsonKey(name: 'humidity') int? humidity,
-      @JsonKey(name: 'temp_kf') double? tempKf});
-}
-
-/// @nodoc
-class _$MainCopyWithImpl<$Res, $Val extends Main>
-    implements $MainCopyWith<$Res> {
-  _$MainCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Main
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? temp = freezed,
-    Object? feelsLike = freezed,
-    Object? tempMin = freezed,
-    Object? tempMax = freezed,
-    Object? pressure = freezed,
-    Object? seaLevel = freezed,
-    Object? grndLevel = freezed,
-    Object? humidity = freezed,
-    Object? tempKf = freezed,
-  }) {
-    return _then(_value.copyWith(
-      temp: freezed == temp
-          ? _value.temp
-          : temp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      feelsLike: freezed == feelsLike
-          ? _value.feelsLike
-          : feelsLike // ignore: cast_nullable_to_non_nullable
-              as double?,
-      tempMin: freezed == tempMin
-          ? _value.tempMin
-          : tempMin // ignore: cast_nullable_to_non_nullable
-              as double?,
-      tempMax: freezed == tempMax
-          ? _value.tempMax
-          : tempMax // ignore: cast_nullable_to_non_nullable
-              as double?,
-      pressure: freezed == pressure
-          ? _value.pressure
-          : pressure // ignore: cast_nullable_to_non_nullable
-              as int?,
-      seaLevel: freezed == seaLevel
-          ? _value.seaLevel
-          : seaLevel // ignore: cast_nullable_to_non_nullable
-              as int?,
-      grndLevel: freezed == grndLevel
-          ? _value.grndLevel
-          : grndLevel // ignore: cast_nullable_to_non_nullable
-              as int?,
-      humidity: freezed == humidity
-          ? _value.humidity
-          : humidity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      tempKf: freezed == tempKf
-          ? _value.tempKf
-          : tempKf // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$MainImplCopyWith<$Res> implements $MainCopyWith<$Res> {
-  factory _$$MainImplCopyWith(
-          _$MainImpl value, $Res Function(_$MainImpl) then) =
-      __$$MainImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'temp') double? temp,
-      @JsonKey(name: 'feels_like') double? feelsLike,
-      @JsonKey(name: 'temp_min') double? tempMin,
-      @JsonKey(name: 'temp_max') double? tempMax,
-      @JsonKey(name: 'pressure') int? pressure,
-      @JsonKey(name: 'sea_level') int? seaLevel,
-      @JsonKey(name: 'grnd_level') int? grndLevel,
-      @JsonKey(name: 'humidity') int? humidity,
-      @JsonKey(name: 'temp_kf') double? tempKf});
-}
-
-/// @nodoc
-class __$$MainImplCopyWithImpl<$Res>
-    extends _$MainCopyWithImpl<$Res, _$MainImpl>
-    implements _$$MainImplCopyWith<$Res> {
-  __$$MainImplCopyWithImpl(_$MainImpl _value, $Res Function(_$MainImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Main
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? temp = freezed,
-    Object? feelsLike = freezed,
-    Object? tempMin = freezed,
-    Object? tempMax = freezed,
-    Object? pressure = freezed,
-    Object? seaLevel = freezed,
-    Object? grndLevel = freezed,
-    Object? humidity = freezed,
-    Object? tempKf = freezed,
-  }) {
-    return _then(_$MainImpl(
-      temp: freezed == temp
-          ? _value.temp
-          : temp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      feelsLike: freezed == feelsLike
-          ? _value.feelsLike
-          : feelsLike // ignore: cast_nullable_to_non_nullable
-              as double?,
-      tempMin: freezed == tempMin
-          ? _value.tempMin
-          : tempMin // ignore: cast_nullable_to_non_nullable
-              as double?,
-      tempMax: freezed == tempMax
-          ? _value.tempMax
-          : tempMax // ignore: cast_nullable_to_non_nullable
-              as double?,
-      pressure: freezed == pressure
-          ? _value.pressure
-          : pressure // ignore: cast_nullable_to_non_nullable
-              as int?,
-      seaLevel: freezed == seaLevel
-          ? _value.seaLevel
-          : seaLevel // ignore: cast_nullable_to_non_nullable
-              as int?,
-      grndLevel: freezed == grndLevel
-          ? _value.grndLevel
-          : grndLevel // ignore: cast_nullable_to_non_nullable
-              as int?,
-      humidity: freezed == humidity
-          ? _value.humidity
-          : humidity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      tempKf: freezed == tempKf
-          ? _value.tempKf
-          : tempKf // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$MainImpl implements _Main {
-  const _$MainImpl(
-      {@JsonKey(name: 'temp') this.temp,
-      @JsonKey(name: 'feels_like') this.feelsLike,
-      @JsonKey(name: 'temp_min') this.tempMin,
-      @JsonKey(name: 'temp_max') this.tempMax,
-      @JsonKey(name: 'pressure') this.pressure,
-      @JsonKey(name: 'sea_level') this.seaLevel,
-      @JsonKey(name: 'grnd_level') this.grndLevel,
-      @JsonKey(name: 'humidity') this.humidity,
-      @JsonKey(name: 'temp_kf') this.tempKf});
-
-  factory _$MainImpl.fromJson(Map<String, dynamic> json) =>
-      _$$MainImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'temp')
-  final double? temp;
-  @override
-  @JsonKey(name: 'feels_like')
-  final double? feelsLike;
-  @override
-  @JsonKey(name: 'temp_min')
-  final double? tempMin;
-  @override
-  @JsonKey(name: 'temp_max')
-  final double? tempMax;
-  @override
-  @JsonKey(name: 'pressure')
-  final int? pressure;
-  @override
-  @JsonKey(name: 'sea_level')
-  final int? seaLevel;
-  @override
-  @JsonKey(name: 'grnd_level')
-  final int? grndLevel;
-  @override
-  @JsonKey(name: 'humidity')
-  final int? humidity;
-  @override
-  @JsonKey(name: 'temp_kf')
-  final double? tempKf;
-
-  @override
-  String toString() {
-    return 'Main(temp: $temp, feelsLike: $feelsLike, tempMin: $tempMin, tempMax: $tempMax, pressure: $pressure, seaLevel: $seaLevel, grndLevel: $grndLevel, humidity: $humidity, tempKf: $tempKf)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$MainImpl &&
-            (identical(other.temp, temp) || other.temp == temp) &&
-            (identical(other.feelsLike, feelsLike) ||
-                other.feelsLike == feelsLike) &&
-            (identical(other.tempMin, tempMin) || other.tempMin == tempMin) &&
-            (identical(other.tempMax, tempMax) || other.tempMax == tempMax) &&
-            (identical(other.pressure, pressure) ||
-                other.pressure == pressure) &&
-            (identical(other.seaLevel, seaLevel) ||
-                other.seaLevel == seaLevel) &&
-            (identical(other.grndLevel, grndLevel) ||
-                other.grndLevel == grndLevel) &&
-            (identical(other.humidity, humidity) ||
-                other.humidity == humidity) &&
-            (identical(other.tempKf, tempKf) || other.tempKf == tempKf));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, temp, feelsLike, tempMin,
-      tempMax, pressure, seaLevel, grndLevel, humidity, tempKf);
-
-  /// Create a copy of Main
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$MainImplCopyWith<_$MainImpl> get copyWith =>
-      __$$MainImplCopyWithImpl<_$MainImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$MainImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Main implements Main {
-  const factory _Main(
-      {@JsonKey(name: 'temp') final double? temp,
-      @JsonKey(name: 'feels_like') final double? feelsLike,
-      @JsonKey(name: 'temp_min') final double? tempMin,
-      @JsonKey(name: 'temp_max') final double? tempMax,
-      @JsonKey(name: 'pressure') final int? pressure,
-      @JsonKey(name: 'sea_level') final int? seaLevel,
-      @JsonKey(name: 'grnd_level') final int? grndLevel,
-      @JsonKey(name: 'humidity') final int? humidity,
-      @JsonKey(name: 'temp_kf') final double? tempKf}) = _$MainImpl;
-
-  factory _Main.fromJson(Map<String, dynamic> json) = _$MainImpl.fromJson;
-
+  @JsonKey(name: 'sunset')
+  int? get sunset;
   @override
   @JsonKey(name: 'temp')
   double? get temp;
@@ -1733,323 +766,38 @@ abstract class _Main implements Main {
   @JsonKey(name: 'feels_like')
   double? get feelsLike;
   @override
-  @JsonKey(name: 'temp_min')
-  double? get tempMin;
-  @override
-  @JsonKey(name: 'temp_max')
-  double? get tempMax;
-  @override
   @JsonKey(name: 'pressure')
   int? get pressure;
-  @override
-  @JsonKey(name: 'sea_level')
-  int? get seaLevel;
-  @override
-  @JsonKey(name: 'grnd_level')
-  int? get grndLevel;
   @override
   @JsonKey(name: 'humidity')
   int? get humidity;
   @override
-  @JsonKey(name: 'temp_kf')
-  double? get tempKf;
+  @JsonKey(name: 'dew_point')
+  double? get dewPoint;
+  @override
+  @JsonKey(name: 'uvi')
+  int? get uvi;
+  @override
+  @JsonKey(name: 'clouds')
+  int? get clouds;
+  @override
+  @JsonKey(name: 'visibility')
+  int? get visibility;
+  @override
+  @JsonKey(name: 'wind_speed')
+  double? get windSpeed;
+  @override
+  @JsonKey(name: 'wind_deg')
+  int? get windDeg;
+  @override
+  @JsonKey(name: 'weather')
+  List<Weather>? get weather;
 
-  /// Create a copy of Main
+  /// Create a copy of Current
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$MainImplCopyWith<_$MainImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Rain _$RainFromJson(Map<String, dynamic> json) {
-  return _Rain.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Rain {
-  @JsonKey(name: '3h')
-  double? get the3H => throw _privateConstructorUsedError;
-
-  /// Serializes this Rain to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Rain
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RainCopyWith<Rain> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $RainCopyWith<$Res> {
-  factory $RainCopyWith(Rain value, $Res Function(Rain) then) =
-      _$RainCopyWithImpl<$Res, Rain>;
-  @useResult
-  $Res call({@JsonKey(name: '3h') double? the3H});
-}
-
-/// @nodoc
-class _$RainCopyWithImpl<$Res, $Val extends Rain>
-    implements $RainCopyWith<$Res> {
-  _$RainCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Rain
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? the3H = freezed,
-  }) {
-    return _then(_value.copyWith(
-      the3H: freezed == the3H
-          ? _value.the3H
-          : the3H // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$RainImplCopyWith<$Res> implements $RainCopyWith<$Res> {
-  factory _$$RainImplCopyWith(
-          _$RainImpl value, $Res Function(_$RainImpl) then) =
-      __$$RainImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({@JsonKey(name: '3h') double? the3H});
-}
-
-/// @nodoc
-class __$$RainImplCopyWithImpl<$Res>
-    extends _$RainCopyWithImpl<$Res, _$RainImpl>
-    implements _$$RainImplCopyWith<$Res> {
-  __$$RainImplCopyWithImpl(_$RainImpl _value, $Res Function(_$RainImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Rain
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? the3H = freezed,
-  }) {
-    return _then(_$RainImpl(
-      the3H: freezed == the3H
-          ? _value.the3H
-          : the3H // ignore: cast_nullable_to_non_nullable
-              as double?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$RainImpl implements _Rain {
-  const _$RainImpl({@JsonKey(name: '3h') this.the3H});
-
-  factory _$RainImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RainImplFromJson(json);
-
-  @override
-  @JsonKey(name: '3h')
-  final double? the3H;
-
-  @override
-  String toString() {
-    return 'Rain(the3H: $the3H)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RainImpl &&
-            (identical(other.the3H, the3H) || other.the3H == the3H));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, the3H);
-
-  /// Create a copy of Rain
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RainImplCopyWith<_$RainImpl> get copyWith =>
-      __$$RainImplCopyWithImpl<_$RainImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RainImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Rain implements Rain {
-  const factory _Rain({@JsonKey(name: '3h') final double? the3H}) = _$RainImpl;
-
-  factory _Rain.fromJson(Map<String, dynamic> json) = _$RainImpl.fromJson;
-
-  @override
-  @JsonKey(name: '3h')
-  double? get the3H;
-
-  /// Create a copy of Rain
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RainImplCopyWith<_$RainImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Sys _$SysFromJson(Map<String, dynamic> json) {
-  return _Sys.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Sys {
-  @JsonKey(name: 'pod')
-  String? get pod => throw _privateConstructorUsedError;
-
-  /// Serializes this Sys to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Sys
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $SysCopyWith<Sys> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $SysCopyWith<$Res> {
-  factory $SysCopyWith(Sys value, $Res Function(Sys) then) =
-      _$SysCopyWithImpl<$Res, Sys>;
-  @useResult
-  $Res call({@JsonKey(name: 'pod') String? pod});
-}
-
-/// @nodoc
-class _$SysCopyWithImpl<$Res, $Val extends Sys> implements $SysCopyWith<$Res> {
-  _$SysCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Sys
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? pod = freezed,
-  }) {
-    return _then(_value.copyWith(
-      pod: freezed == pod
-          ? _value.pod
-          : pod // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$SysImplCopyWith<$Res> implements $SysCopyWith<$Res> {
-  factory _$$SysImplCopyWith(_$SysImpl value, $Res Function(_$SysImpl) then) =
-      __$$SysImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({@JsonKey(name: 'pod') String? pod});
-}
-
-/// @nodoc
-class __$$SysImplCopyWithImpl<$Res> extends _$SysCopyWithImpl<$Res, _$SysImpl>
-    implements _$$SysImplCopyWith<$Res> {
-  __$$SysImplCopyWithImpl(_$SysImpl _value, $Res Function(_$SysImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Sys
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? pod = freezed,
-  }) {
-    return _then(_$SysImpl(
-      pod: freezed == pod
-          ? _value.pod
-          : pod // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$SysImpl implements _Sys {
-  const _$SysImpl({@JsonKey(name: 'pod') this.pod});
-
-  factory _$SysImpl.fromJson(Map<String, dynamic> json) =>
-      _$$SysImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'pod')
-  final String? pod;
-
-  @override
-  String toString() {
-    return 'Sys(pod: $pod)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SysImpl &&
-            (identical(other.pod, pod) || other.pod == pod));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, pod);
-
-  /// Create a copy of Sys
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SysImplCopyWith<_$SysImpl> get copyWith =>
-      __$$SysImplCopyWithImpl<_$SysImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SysImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Sys implements Sys {
-  const factory _Sys({@JsonKey(name: 'pod') final String? pod}) = _$SysImpl;
-
-  factory _Sys.fromJson(Map<String, dynamic> json) = _$SysImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'pod')
-  String? get pod;
-
-  /// Create a copy of Sys
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SysImplCopyWith<_$SysImpl> get copyWith =>
+  _$$CurrentImplCopyWith<_$CurrentImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -2275,116 +1023,391 @@ abstract class _Weather implements Weather {
       throw _privateConstructorUsedError;
 }
 
-Wind _$WindFromJson(Map<String, dynamic> json) {
-  return _Wind.fromJson(json);
+Daily _$DailyFromJson(Map<String, dynamic> json) {
+  return _Daily.fromJson(json);
 }
 
 /// @nodoc
-mixin _$Wind {
-  @JsonKey(name: 'speed')
-  double? get speed => throw _privateConstructorUsedError;
-  @JsonKey(name: 'deg')
-  int? get deg => throw _privateConstructorUsedError;
-  @JsonKey(name: 'gust')
-  double? get gust => throw _privateConstructorUsedError;
+mixin _$Daily {
+  @JsonKey(name: 'dt')
+  int? get dt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sunrise')
+  int? get sunrise => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sunset')
+  int? get sunset => throw _privateConstructorUsedError;
+  @JsonKey(name: 'moonrise')
+  int? get moonrise => throw _privateConstructorUsedError;
+  @JsonKey(name: 'moonset')
+  int? get moonset => throw _privateConstructorUsedError;
+  @JsonKey(name: 'moon_phase')
+  double? get moonPhase => throw _privateConstructorUsedError;
+  @JsonKey(name: 'summary')
+  String? get summary => throw _privateConstructorUsedError;
+  @JsonKey(name: 'temp')
+  Temp? get temp => throw _privateConstructorUsedError;
+  @JsonKey(name: 'feels_like')
+  FeelsLike? get feelsLike => throw _privateConstructorUsedError;
+  @JsonKey(name: 'pressure')
+  int? get pressure => throw _privateConstructorUsedError;
+  @JsonKey(name: 'humidity')
+  int? get humidity => throw _privateConstructorUsedError;
+  @JsonKey(name: 'dew_point')
+  double? get dewPoint => throw _privateConstructorUsedError;
+  @JsonKey(name: 'wind_speed')
+  double? get windSpeed => throw _privateConstructorUsedError;
+  @JsonKey(name: 'wind_deg')
+  int? get windDeg => throw _privateConstructorUsedError;
+  @JsonKey(name: 'wind_gust')
+  double? get windGust => throw _privateConstructorUsedError;
+  @JsonKey(name: 'weather')
+  List<Weather>? get weather => throw _privateConstructorUsedError;
+  @JsonKey(name: 'clouds')
+  int? get clouds => throw _privateConstructorUsedError;
+  @JsonKey(name: 'pop')
+  double? get pop => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rain')
+  double? get rain => throw _privateConstructorUsedError;
+  @JsonKey(name: 'uvi')
+  double? get uvi => throw _privateConstructorUsedError;
 
-  /// Serializes this Wind to a JSON map.
+  /// Serializes this Daily to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of Wind
+  /// Create a copy of Daily
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $WindCopyWith<Wind> get copyWith => throw _privateConstructorUsedError;
+  $DailyCopyWith<Daily> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $WindCopyWith<$Res> {
-  factory $WindCopyWith(Wind value, $Res Function(Wind) then) =
-      _$WindCopyWithImpl<$Res, Wind>;
+abstract class $DailyCopyWith<$Res> {
+  factory $DailyCopyWith(Daily value, $Res Function(Daily) then) =
+      _$DailyCopyWithImpl<$Res, Daily>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'speed') double? speed,
-      @JsonKey(name: 'deg') int? deg,
-      @JsonKey(name: 'gust') double? gust});
+      {@JsonKey(name: 'dt') int? dt,
+      @JsonKey(name: 'sunrise') int? sunrise,
+      @JsonKey(name: 'sunset') int? sunset,
+      @JsonKey(name: 'moonrise') int? moonrise,
+      @JsonKey(name: 'moonset') int? moonset,
+      @JsonKey(name: 'moon_phase') double? moonPhase,
+      @JsonKey(name: 'summary') String? summary,
+      @JsonKey(name: 'temp') Temp? temp,
+      @JsonKey(name: 'feels_like') FeelsLike? feelsLike,
+      @JsonKey(name: 'pressure') int? pressure,
+      @JsonKey(name: 'humidity') int? humidity,
+      @JsonKey(name: 'dew_point') double? dewPoint,
+      @JsonKey(name: 'wind_speed') double? windSpeed,
+      @JsonKey(name: 'wind_deg') int? windDeg,
+      @JsonKey(name: 'wind_gust') double? windGust,
+      @JsonKey(name: 'weather') List<Weather>? weather,
+      @JsonKey(name: 'clouds') int? clouds,
+      @JsonKey(name: 'pop') double? pop,
+      @JsonKey(name: 'rain') double? rain,
+      @JsonKey(name: 'uvi') double? uvi});
+
+  $TempCopyWith<$Res>? get temp;
+  $FeelsLikeCopyWith<$Res>? get feelsLike;
 }
 
 /// @nodoc
-class _$WindCopyWithImpl<$Res, $Val extends Wind>
-    implements $WindCopyWith<$Res> {
-  _$WindCopyWithImpl(this._value, this._then);
+class _$DailyCopyWithImpl<$Res, $Val extends Daily>
+    implements $DailyCopyWith<$Res> {
+  _$DailyCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of Wind
+  /// Create a copy of Daily
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? speed = freezed,
-    Object? deg = freezed,
-    Object? gust = freezed,
+    Object? dt = freezed,
+    Object? sunrise = freezed,
+    Object? sunset = freezed,
+    Object? moonrise = freezed,
+    Object? moonset = freezed,
+    Object? moonPhase = freezed,
+    Object? summary = freezed,
+    Object? temp = freezed,
+    Object? feelsLike = freezed,
+    Object? pressure = freezed,
+    Object? humidity = freezed,
+    Object? dewPoint = freezed,
+    Object? windSpeed = freezed,
+    Object? windDeg = freezed,
+    Object? windGust = freezed,
+    Object? weather = freezed,
+    Object? clouds = freezed,
+    Object? pop = freezed,
+    Object? rain = freezed,
+    Object? uvi = freezed,
   }) {
     return _then(_value.copyWith(
-      speed: freezed == speed
-          ? _value.speed
-          : speed // ignore: cast_nullable_to_non_nullable
-              as double?,
-      deg: freezed == deg
-          ? _value.deg
-          : deg // ignore: cast_nullable_to_non_nullable
+      dt: freezed == dt
+          ? _value.dt
+          : dt // ignore: cast_nullable_to_non_nullable
               as int?,
-      gust: freezed == gust
-          ? _value.gust
-          : gust // ignore: cast_nullable_to_non_nullable
+      sunrise: freezed == sunrise
+          ? _value.sunrise
+          : sunrise // ignore: cast_nullable_to_non_nullable
+              as int?,
+      sunset: freezed == sunset
+          ? _value.sunset
+          : sunset // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonrise: freezed == moonrise
+          ? _value.moonrise
+          : moonrise // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonset: freezed == moonset
+          ? _value.moonset
+          : moonset // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonPhase: freezed == moonPhase
+          ? _value.moonPhase
+          : moonPhase // ignore: cast_nullable_to_non_nullable
+              as double?,
+      summary: freezed == summary
+          ? _value.summary
+          : summary // ignore: cast_nullable_to_non_nullable
+              as String?,
+      temp: freezed == temp
+          ? _value.temp
+          : temp // ignore: cast_nullable_to_non_nullable
+              as Temp?,
+      feelsLike: freezed == feelsLike
+          ? _value.feelsLike
+          : feelsLike // ignore: cast_nullable_to_non_nullable
+              as FeelsLike?,
+      pressure: freezed == pressure
+          ? _value.pressure
+          : pressure // ignore: cast_nullable_to_non_nullable
+              as int?,
+      humidity: freezed == humidity
+          ? _value.humidity
+          : humidity // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dewPoint: freezed == dewPoint
+          ? _value.dewPoint
+          : dewPoint // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windSpeed: freezed == windSpeed
+          ? _value.windSpeed
+          : windSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windDeg: freezed == windDeg
+          ? _value.windDeg
+          : windDeg // ignore: cast_nullable_to_non_nullable
+              as int?,
+      windGust: freezed == windGust
+          ? _value.windGust
+          : windGust // ignore: cast_nullable_to_non_nullable
+              as double?,
+      weather: freezed == weather
+          ? _value.weather
+          : weather // ignore: cast_nullable_to_non_nullable
+              as List<Weather>?,
+      clouds: freezed == clouds
+          ? _value.clouds
+          : clouds // ignore: cast_nullable_to_non_nullable
+              as int?,
+      pop: freezed == pop
+          ? _value.pop
+          : pop // ignore: cast_nullable_to_non_nullable
+              as double?,
+      rain: freezed == rain
+          ? _value.rain
+          : rain // ignore: cast_nullable_to_non_nullable
+              as double?,
+      uvi: freezed == uvi
+          ? _value.uvi
+          : uvi // ignore: cast_nullable_to_non_nullable
               as double?,
     ) as $Val);
+  }
+
+  /// Create a copy of Daily
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $TempCopyWith<$Res>? get temp {
+    if (_value.temp == null) {
+      return null;
+    }
+
+    return $TempCopyWith<$Res>(_value.temp!, (value) {
+      return _then(_value.copyWith(temp: value) as $Val);
+    });
+  }
+
+  /// Create a copy of Daily
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FeelsLikeCopyWith<$Res>? get feelsLike {
+    if (_value.feelsLike == null) {
+      return null;
+    }
+
+    return $FeelsLikeCopyWith<$Res>(_value.feelsLike!, (value) {
+      return _then(_value.copyWith(feelsLike: value) as $Val);
+    });
   }
 }
 
 /// @nodoc
-abstract class _$$WindImplCopyWith<$Res> implements $WindCopyWith<$Res> {
-  factory _$$WindImplCopyWith(
-          _$WindImpl value, $Res Function(_$WindImpl) then) =
-      __$$WindImplCopyWithImpl<$Res>;
+abstract class _$$DailyImplCopyWith<$Res> implements $DailyCopyWith<$Res> {
+  factory _$$DailyImplCopyWith(
+          _$DailyImpl value, $Res Function(_$DailyImpl) then) =
+      __$$DailyImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'speed') double? speed,
-      @JsonKey(name: 'deg') int? deg,
-      @JsonKey(name: 'gust') double? gust});
+      {@JsonKey(name: 'dt') int? dt,
+      @JsonKey(name: 'sunrise') int? sunrise,
+      @JsonKey(name: 'sunset') int? sunset,
+      @JsonKey(name: 'moonrise') int? moonrise,
+      @JsonKey(name: 'moonset') int? moonset,
+      @JsonKey(name: 'moon_phase') double? moonPhase,
+      @JsonKey(name: 'summary') String? summary,
+      @JsonKey(name: 'temp') Temp? temp,
+      @JsonKey(name: 'feels_like') FeelsLike? feelsLike,
+      @JsonKey(name: 'pressure') int? pressure,
+      @JsonKey(name: 'humidity') int? humidity,
+      @JsonKey(name: 'dew_point') double? dewPoint,
+      @JsonKey(name: 'wind_speed') double? windSpeed,
+      @JsonKey(name: 'wind_deg') int? windDeg,
+      @JsonKey(name: 'wind_gust') double? windGust,
+      @JsonKey(name: 'weather') List<Weather>? weather,
+      @JsonKey(name: 'clouds') int? clouds,
+      @JsonKey(name: 'pop') double? pop,
+      @JsonKey(name: 'rain') double? rain,
+      @JsonKey(name: 'uvi') double? uvi});
+
+  @override
+  $TempCopyWith<$Res>? get temp;
+  @override
+  $FeelsLikeCopyWith<$Res>? get feelsLike;
 }
 
 /// @nodoc
-class __$$WindImplCopyWithImpl<$Res>
-    extends _$WindCopyWithImpl<$Res, _$WindImpl>
-    implements _$$WindImplCopyWith<$Res> {
-  __$$WindImplCopyWithImpl(_$WindImpl _value, $Res Function(_$WindImpl) _then)
+class __$$DailyImplCopyWithImpl<$Res>
+    extends _$DailyCopyWithImpl<$Res, _$DailyImpl>
+    implements _$$DailyImplCopyWith<$Res> {
+  __$$DailyImplCopyWithImpl(
+      _$DailyImpl _value, $Res Function(_$DailyImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of Wind
+  /// Create a copy of Daily
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? speed = freezed,
-    Object? deg = freezed,
-    Object? gust = freezed,
+    Object? dt = freezed,
+    Object? sunrise = freezed,
+    Object? sunset = freezed,
+    Object? moonrise = freezed,
+    Object? moonset = freezed,
+    Object? moonPhase = freezed,
+    Object? summary = freezed,
+    Object? temp = freezed,
+    Object? feelsLike = freezed,
+    Object? pressure = freezed,
+    Object? humidity = freezed,
+    Object? dewPoint = freezed,
+    Object? windSpeed = freezed,
+    Object? windDeg = freezed,
+    Object? windGust = freezed,
+    Object? weather = freezed,
+    Object? clouds = freezed,
+    Object? pop = freezed,
+    Object? rain = freezed,
+    Object? uvi = freezed,
   }) {
-    return _then(_$WindImpl(
-      speed: freezed == speed
-          ? _value.speed
-          : speed // ignore: cast_nullable_to_non_nullable
-              as double?,
-      deg: freezed == deg
-          ? _value.deg
-          : deg // ignore: cast_nullable_to_non_nullable
+    return _then(_$DailyImpl(
+      dt: freezed == dt
+          ? _value.dt
+          : dt // ignore: cast_nullable_to_non_nullable
               as int?,
-      gust: freezed == gust
-          ? _value.gust
-          : gust // ignore: cast_nullable_to_non_nullable
+      sunrise: freezed == sunrise
+          ? _value.sunrise
+          : sunrise // ignore: cast_nullable_to_non_nullable
+              as int?,
+      sunset: freezed == sunset
+          ? _value.sunset
+          : sunset // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonrise: freezed == moonrise
+          ? _value.moonrise
+          : moonrise // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonset: freezed == moonset
+          ? _value.moonset
+          : moonset // ignore: cast_nullable_to_non_nullable
+              as int?,
+      moonPhase: freezed == moonPhase
+          ? _value.moonPhase
+          : moonPhase // ignore: cast_nullable_to_non_nullable
+              as double?,
+      summary: freezed == summary
+          ? _value.summary
+          : summary // ignore: cast_nullable_to_non_nullable
+              as String?,
+      temp: freezed == temp
+          ? _value.temp
+          : temp // ignore: cast_nullable_to_non_nullable
+              as Temp?,
+      feelsLike: freezed == feelsLike
+          ? _value.feelsLike
+          : feelsLike // ignore: cast_nullable_to_non_nullable
+              as FeelsLike?,
+      pressure: freezed == pressure
+          ? _value.pressure
+          : pressure // ignore: cast_nullable_to_non_nullable
+              as int?,
+      humidity: freezed == humidity
+          ? _value.humidity
+          : humidity // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dewPoint: freezed == dewPoint
+          ? _value.dewPoint
+          : dewPoint // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windSpeed: freezed == windSpeed
+          ? _value.windSpeed
+          : windSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      windDeg: freezed == windDeg
+          ? _value.windDeg
+          : windDeg // ignore: cast_nullable_to_non_nullable
+              as int?,
+      windGust: freezed == windGust
+          ? _value.windGust
+          : windGust // ignore: cast_nullable_to_non_nullable
+              as double?,
+      weather: freezed == weather
+          ? _value._weather
+          : weather // ignore: cast_nullable_to_non_nullable
+              as List<Weather>?,
+      clouds: freezed == clouds
+          ? _value.clouds
+          : clouds // ignore: cast_nullable_to_non_nullable
+              as int?,
+      pop: freezed == pop
+          ? _value.pop
+          : pop // ignore: cast_nullable_to_non_nullable
+              as double?,
+      rain: freezed == rain
+          ? _value.rain
+          : rain // ignore: cast_nullable_to_non_nullable
+              as double?,
+      uvi: freezed == uvi
+          ? _value.uvi
+          : uvi // ignore: cast_nullable_to_non_nullable
               as double?,
     ));
   }
@@ -2392,82 +1415,764 @@ class __$$WindImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$WindImpl implements _Wind {
-  const _$WindImpl(
-      {@JsonKey(name: 'speed') this.speed,
-      @JsonKey(name: 'deg') this.deg,
-      @JsonKey(name: 'gust') this.gust});
+class _$DailyImpl implements _Daily {
+  const _$DailyImpl(
+      {@JsonKey(name: 'dt') this.dt,
+      @JsonKey(name: 'sunrise') this.sunrise,
+      @JsonKey(name: 'sunset') this.sunset,
+      @JsonKey(name: 'moonrise') this.moonrise,
+      @JsonKey(name: 'moonset') this.moonset,
+      @JsonKey(name: 'moon_phase') this.moonPhase,
+      @JsonKey(name: 'summary') this.summary,
+      @JsonKey(name: 'temp') this.temp,
+      @JsonKey(name: 'feels_like') this.feelsLike,
+      @JsonKey(name: 'pressure') this.pressure,
+      @JsonKey(name: 'humidity') this.humidity,
+      @JsonKey(name: 'dew_point') this.dewPoint,
+      @JsonKey(name: 'wind_speed') this.windSpeed,
+      @JsonKey(name: 'wind_deg') this.windDeg,
+      @JsonKey(name: 'wind_gust') this.windGust,
+      @JsonKey(name: 'weather') final List<Weather>? weather,
+      @JsonKey(name: 'clouds') this.clouds,
+      @JsonKey(name: 'pop') this.pop,
+      @JsonKey(name: 'rain') this.rain,
+      @JsonKey(name: 'uvi') this.uvi})
+      : _weather = weather;
 
-  factory _$WindImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WindImplFromJson(json);
+  factory _$DailyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DailyImplFromJson(json);
 
   @override
-  @JsonKey(name: 'speed')
-  final double? speed;
+  @JsonKey(name: 'dt')
+  final int? dt;
   @override
-  @JsonKey(name: 'deg')
-  final int? deg;
+  @JsonKey(name: 'sunrise')
+  final int? sunrise;
   @override
-  @JsonKey(name: 'gust')
-  final double? gust;
+  @JsonKey(name: 'sunset')
+  final int? sunset;
+  @override
+  @JsonKey(name: 'moonrise')
+  final int? moonrise;
+  @override
+  @JsonKey(name: 'moonset')
+  final int? moonset;
+  @override
+  @JsonKey(name: 'moon_phase')
+  final double? moonPhase;
+  @override
+  @JsonKey(name: 'summary')
+  final String? summary;
+  @override
+  @JsonKey(name: 'temp')
+  final Temp? temp;
+  @override
+  @JsonKey(name: 'feels_like')
+  final FeelsLike? feelsLike;
+  @override
+  @JsonKey(name: 'pressure')
+  final int? pressure;
+  @override
+  @JsonKey(name: 'humidity')
+  final int? humidity;
+  @override
+  @JsonKey(name: 'dew_point')
+  final double? dewPoint;
+  @override
+  @JsonKey(name: 'wind_speed')
+  final double? windSpeed;
+  @override
+  @JsonKey(name: 'wind_deg')
+  final int? windDeg;
+  @override
+  @JsonKey(name: 'wind_gust')
+  final double? windGust;
+  final List<Weather>? _weather;
+  @override
+  @JsonKey(name: 'weather')
+  List<Weather>? get weather {
+    final value = _weather;
+    if (value == null) return null;
+    if (_weather is EqualUnmodifiableListView) return _weather;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(name: 'clouds')
+  final int? clouds;
+  @override
+  @JsonKey(name: 'pop')
+  final double? pop;
+  @override
+  @JsonKey(name: 'rain')
+  final double? rain;
+  @override
+  @JsonKey(name: 'uvi')
+  final double? uvi;
 
   @override
   String toString() {
-    return 'Wind(speed: $speed, deg: $deg, gust: $gust)';
+    return 'Daily(dt: $dt, sunrise: $sunrise, sunset: $sunset, moonrise: $moonrise, moonset: $moonset, moonPhase: $moonPhase, summary: $summary, temp: $temp, feelsLike: $feelsLike, pressure: $pressure, humidity: $humidity, dewPoint: $dewPoint, windSpeed: $windSpeed, windDeg: $windDeg, windGust: $windGust, weather: $weather, clouds: $clouds, pop: $pop, rain: $rain, uvi: $uvi)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$WindImpl &&
-            (identical(other.speed, speed) || other.speed == speed) &&
-            (identical(other.deg, deg) || other.deg == deg) &&
-            (identical(other.gust, gust) || other.gust == gust));
+            other is _$DailyImpl &&
+            (identical(other.dt, dt) || other.dt == dt) &&
+            (identical(other.sunrise, sunrise) || other.sunrise == sunrise) &&
+            (identical(other.sunset, sunset) || other.sunset == sunset) &&
+            (identical(other.moonrise, moonrise) ||
+                other.moonrise == moonrise) &&
+            (identical(other.moonset, moonset) || other.moonset == moonset) &&
+            (identical(other.moonPhase, moonPhase) ||
+                other.moonPhase == moonPhase) &&
+            (identical(other.summary, summary) || other.summary == summary) &&
+            (identical(other.temp, temp) || other.temp == temp) &&
+            (identical(other.feelsLike, feelsLike) ||
+                other.feelsLike == feelsLike) &&
+            (identical(other.pressure, pressure) ||
+                other.pressure == pressure) &&
+            (identical(other.humidity, humidity) ||
+                other.humidity == humidity) &&
+            (identical(other.dewPoint, dewPoint) ||
+                other.dewPoint == dewPoint) &&
+            (identical(other.windSpeed, windSpeed) ||
+                other.windSpeed == windSpeed) &&
+            (identical(other.windDeg, windDeg) || other.windDeg == windDeg) &&
+            (identical(other.windGust, windGust) ||
+                other.windGust == windGust) &&
+            const DeepCollectionEquality().equals(other._weather, _weather) &&
+            (identical(other.clouds, clouds) || other.clouds == clouds) &&
+            (identical(other.pop, pop) || other.pop == pop) &&
+            (identical(other.rain, rain) || other.rain == rain) &&
+            (identical(other.uvi, uvi) || other.uvi == uvi));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, speed, deg, gust);
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        dt,
+        sunrise,
+        sunset,
+        moonrise,
+        moonset,
+        moonPhase,
+        summary,
+        temp,
+        feelsLike,
+        pressure,
+        humidity,
+        dewPoint,
+        windSpeed,
+        windDeg,
+        windGust,
+        const DeepCollectionEquality().hash(_weather),
+        clouds,
+        pop,
+        rain,
+        uvi
+      ]);
 
-  /// Create a copy of Wind
+  /// Create a copy of Daily
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$WindImplCopyWith<_$WindImpl> get copyWith =>
-      __$$WindImplCopyWithImpl<_$WindImpl>(this, _$identity);
+  _$$DailyImplCopyWith<_$DailyImpl> get copyWith =>
+      __$$DailyImplCopyWithImpl<_$DailyImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$WindImplToJson(
+    return _$$DailyImplToJson(
       this,
     );
   }
 }
 
-abstract class _Wind implements Wind {
-  const factory _Wind(
-      {@JsonKey(name: 'speed') final double? speed,
-      @JsonKey(name: 'deg') final int? deg,
-      @JsonKey(name: 'gust') final double? gust}) = _$WindImpl;
+abstract class _Daily implements Daily {
+  const factory _Daily(
+      {@JsonKey(name: 'dt') final int? dt,
+      @JsonKey(name: 'sunrise') final int? sunrise,
+      @JsonKey(name: 'sunset') final int? sunset,
+      @JsonKey(name: 'moonrise') final int? moonrise,
+      @JsonKey(name: 'moonset') final int? moonset,
+      @JsonKey(name: 'moon_phase') final double? moonPhase,
+      @JsonKey(name: 'summary') final String? summary,
+      @JsonKey(name: 'temp') final Temp? temp,
+      @JsonKey(name: 'feels_like') final FeelsLike? feelsLike,
+      @JsonKey(name: 'pressure') final int? pressure,
+      @JsonKey(name: 'humidity') final int? humidity,
+      @JsonKey(name: 'dew_point') final double? dewPoint,
+      @JsonKey(name: 'wind_speed') final double? windSpeed,
+      @JsonKey(name: 'wind_deg') final int? windDeg,
+      @JsonKey(name: 'wind_gust') final double? windGust,
+      @JsonKey(name: 'weather') final List<Weather>? weather,
+      @JsonKey(name: 'clouds') final int? clouds,
+      @JsonKey(name: 'pop') final double? pop,
+      @JsonKey(name: 'rain') final double? rain,
+      @JsonKey(name: 'uvi') final double? uvi}) = _$DailyImpl;
 
-  factory _Wind.fromJson(Map<String, dynamic> json) = _$WindImpl.fromJson;
+  factory _Daily.fromJson(Map<String, dynamic> json) = _$DailyImpl.fromJson;
 
   @override
-  @JsonKey(name: 'speed')
-  double? get speed;
+  @JsonKey(name: 'dt')
+  int? get dt;
   @override
-  @JsonKey(name: 'deg')
-  int? get deg;
+  @JsonKey(name: 'sunrise')
+  int? get sunrise;
   @override
-  @JsonKey(name: 'gust')
-  double? get gust;
+  @JsonKey(name: 'sunset')
+  int? get sunset;
+  @override
+  @JsonKey(name: 'moonrise')
+  int? get moonrise;
+  @override
+  @JsonKey(name: 'moonset')
+  int? get moonset;
+  @override
+  @JsonKey(name: 'moon_phase')
+  double? get moonPhase;
+  @override
+  @JsonKey(name: 'summary')
+  String? get summary;
+  @override
+  @JsonKey(name: 'temp')
+  Temp? get temp;
+  @override
+  @JsonKey(name: 'feels_like')
+  FeelsLike? get feelsLike;
+  @override
+  @JsonKey(name: 'pressure')
+  int? get pressure;
+  @override
+  @JsonKey(name: 'humidity')
+  int? get humidity;
+  @override
+  @JsonKey(name: 'dew_point')
+  double? get dewPoint;
+  @override
+  @JsonKey(name: 'wind_speed')
+  double? get windSpeed;
+  @override
+  @JsonKey(name: 'wind_deg')
+  int? get windDeg;
+  @override
+  @JsonKey(name: 'wind_gust')
+  double? get windGust;
+  @override
+  @JsonKey(name: 'weather')
+  List<Weather>? get weather;
+  @override
+  @JsonKey(name: 'clouds')
+  int? get clouds;
+  @override
+  @JsonKey(name: 'pop')
+  double? get pop;
+  @override
+  @JsonKey(name: 'rain')
+  double? get rain;
+  @override
+  @JsonKey(name: 'uvi')
+  double? get uvi;
 
-  /// Create a copy of Wind
+  /// Create a copy of Daily
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WindImplCopyWith<_$WindImpl> get copyWith =>
+  _$$DailyImplCopyWith<_$DailyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FeelsLike _$FeelsLikeFromJson(Map<String, dynamic> json) {
+  return _FeelsLike.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FeelsLike {
+  @JsonKey(name: 'day')
+  double? get day => throw _privateConstructorUsedError;
+  @JsonKey(name: 'night')
+  double? get night => throw _privateConstructorUsedError;
+  @JsonKey(name: 'eve')
+  double? get eve => throw _privateConstructorUsedError;
+  @JsonKey(name: 'morn')
+  double? get morn => throw _privateConstructorUsedError;
+
+  /// Serializes this FeelsLike to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FeelsLike
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FeelsLikeCopyWith<FeelsLike> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FeelsLikeCopyWith<$Res> {
+  factory $FeelsLikeCopyWith(FeelsLike value, $Res Function(FeelsLike) then) =
+      _$FeelsLikeCopyWithImpl<$Res, FeelsLike>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'day') double? day,
+      @JsonKey(name: 'night') double? night,
+      @JsonKey(name: 'eve') double? eve,
+      @JsonKey(name: 'morn') double? morn});
+}
+
+/// @nodoc
+class _$FeelsLikeCopyWithImpl<$Res, $Val extends FeelsLike>
+    implements $FeelsLikeCopyWith<$Res> {
+  _$FeelsLikeCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FeelsLike
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? day = freezed,
+    Object? night = freezed,
+    Object? eve = freezed,
+    Object? morn = freezed,
+  }) {
+    return _then(_value.copyWith(
+      day: freezed == day
+          ? _value.day
+          : day // ignore: cast_nullable_to_non_nullable
+              as double?,
+      night: freezed == night
+          ? _value.night
+          : night // ignore: cast_nullable_to_non_nullable
+              as double?,
+      eve: freezed == eve
+          ? _value.eve
+          : eve // ignore: cast_nullable_to_non_nullable
+              as double?,
+      morn: freezed == morn
+          ? _value.morn
+          : morn // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$FeelsLikeImplCopyWith<$Res>
+    implements $FeelsLikeCopyWith<$Res> {
+  factory _$$FeelsLikeImplCopyWith(
+          _$FeelsLikeImpl value, $Res Function(_$FeelsLikeImpl) then) =
+      __$$FeelsLikeImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'day') double? day,
+      @JsonKey(name: 'night') double? night,
+      @JsonKey(name: 'eve') double? eve,
+      @JsonKey(name: 'morn') double? morn});
+}
+
+/// @nodoc
+class __$$FeelsLikeImplCopyWithImpl<$Res>
+    extends _$FeelsLikeCopyWithImpl<$Res, _$FeelsLikeImpl>
+    implements _$$FeelsLikeImplCopyWith<$Res> {
+  __$$FeelsLikeImplCopyWithImpl(
+      _$FeelsLikeImpl _value, $Res Function(_$FeelsLikeImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of FeelsLike
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? day = freezed,
+    Object? night = freezed,
+    Object? eve = freezed,
+    Object? morn = freezed,
+  }) {
+    return _then(_$FeelsLikeImpl(
+      day: freezed == day
+          ? _value.day
+          : day // ignore: cast_nullable_to_non_nullable
+              as double?,
+      night: freezed == night
+          ? _value.night
+          : night // ignore: cast_nullable_to_non_nullable
+              as double?,
+      eve: freezed == eve
+          ? _value.eve
+          : eve // ignore: cast_nullable_to_non_nullable
+              as double?,
+      morn: freezed == morn
+          ? _value.morn
+          : morn // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FeelsLikeImpl implements _FeelsLike {
+  const _$FeelsLikeImpl(
+      {@JsonKey(name: 'day') this.day,
+      @JsonKey(name: 'night') this.night,
+      @JsonKey(name: 'eve') this.eve,
+      @JsonKey(name: 'morn') this.morn});
+
+  factory _$FeelsLikeImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FeelsLikeImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'day')
+  final double? day;
+  @override
+  @JsonKey(name: 'night')
+  final double? night;
+  @override
+  @JsonKey(name: 'eve')
+  final double? eve;
+  @override
+  @JsonKey(name: 'morn')
+  final double? morn;
+
+  @override
+  String toString() {
+    return 'FeelsLike(day: $day, night: $night, eve: $eve, morn: $morn)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FeelsLikeImpl &&
+            (identical(other.day, day) || other.day == day) &&
+            (identical(other.night, night) || other.night == night) &&
+            (identical(other.eve, eve) || other.eve == eve) &&
+            (identical(other.morn, morn) || other.morn == morn));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, day, night, eve, morn);
+
+  /// Create a copy of FeelsLike
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FeelsLikeImplCopyWith<_$FeelsLikeImpl> get copyWith =>
+      __$$FeelsLikeImplCopyWithImpl<_$FeelsLikeImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FeelsLikeImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _FeelsLike implements FeelsLike {
+  const factory _FeelsLike(
+      {@JsonKey(name: 'day') final double? day,
+      @JsonKey(name: 'night') final double? night,
+      @JsonKey(name: 'eve') final double? eve,
+      @JsonKey(name: 'morn') final double? morn}) = _$FeelsLikeImpl;
+
+  factory _FeelsLike.fromJson(Map<String, dynamic> json) =
+      _$FeelsLikeImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'day')
+  double? get day;
+  @override
+  @JsonKey(name: 'night')
+  double? get night;
+  @override
+  @JsonKey(name: 'eve')
+  double? get eve;
+  @override
+  @JsonKey(name: 'morn')
+  double? get morn;
+
+  /// Create a copy of FeelsLike
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FeelsLikeImplCopyWith<_$FeelsLikeImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+Temp _$TempFromJson(Map<String, dynamic> json) {
+  return _Temp.fromJson(json);
+}
+
+/// @nodoc
+mixin _$Temp {
+  @JsonKey(name: 'day')
+  double? get day => throw _privateConstructorUsedError;
+  @JsonKey(name: 'min')
+  double? get min => throw _privateConstructorUsedError;
+  @JsonKey(name: 'max')
+  double? get max => throw _privateConstructorUsedError;
+  @JsonKey(name: 'night')
+  double? get night => throw _privateConstructorUsedError;
+  @JsonKey(name: 'eve')
+  double? get eve => throw _privateConstructorUsedError;
+  @JsonKey(name: 'morn')
+  double? get morn => throw _privateConstructorUsedError;
+
+  /// Serializes this Temp to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of Temp
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TempCopyWith<Temp> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TempCopyWith<$Res> {
+  factory $TempCopyWith(Temp value, $Res Function(Temp) then) =
+      _$TempCopyWithImpl<$Res, Temp>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'day') double? day,
+      @JsonKey(name: 'min') double? min,
+      @JsonKey(name: 'max') double? max,
+      @JsonKey(name: 'night') double? night,
+      @JsonKey(name: 'eve') double? eve,
+      @JsonKey(name: 'morn') double? morn});
+}
+
+/// @nodoc
+class _$TempCopyWithImpl<$Res, $Val extends Temp>
+    implements $TempCopyWith<$Res> {
+  _$TempCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of Temp
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? day = freezed,
+    Object? min = freezed,
+    Object? max = freezed,
+    Object? night = freezed,
+    Object? eve = freezed,
+    Object? morn = freezed,
+  }) {
+    return _then(_value.copyWith(
+      day: freezed == day
+          ? _value.day
+          : day // ignore: cast_nullable_to_non_nullable
+              as double?,
+      min: freezed == min
+          ? _value.min
+          : min // ignore: cast_nullable_to_non_nullable
+              as double?,
+      max: freezed == max
+          ? _value.max
+          : max // ignore: cast_nullable_to_non_nullable
+              as double?,
+      night: freezed == night
+          ? _value.night
+          : night // ignore: cast_nullable_to_non_nullable
+              as double?,
+      eve: freezed == eve
+          ? _value.eve
+          : eve // ignore: cast_nullable_to_non_nullable
+              as double?,
+      morn: freezed == morn
+          ? _value.morn
+          : morn // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$TempImplCopyWith<$Res> implements $TempCopyWith<$Res> {
+  factory _$$TempImplCopyWith(
+          _$TempImpl value, $Res Function(_$TempImpl) then) =
+      __$$TempImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'day') double? day,
+      @JsonKey(name: 'min') double? min,
+      @JsonKey(name: 'max') double? max,
+      @JsonKey(name: 'night') double? night,
+      @JsonKey(name: 'eve') double? eve,
+      @JsonKey(name: 'morn') double? morn});
+}
+
+/// @nodoc
+class __$$TempImplCopyWithImpl<$Res>
+    extends _$TempCopyWithImpl<$Res, _$TempImpl>
+    implements _$$TempImplCopyWith<$Res> {
+  __$$TempImplCopyWithImpl(_$TempImpl _value, $Res Function(_$TempImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of Temp
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? day = freezed,
+    Object? min = freezed,
+    Object? max = freezed,
+    Object? night = freezed,
+    Object? eve = freezed,
+    Object? morn = freezed,
+  }) {
+    return _then(_$TempImpl(
+      day: freezed == day
+          ? _value.day
+          : day // ignore: cast_nullable_to_non_nullable
+              as double?,
+      min: freezed == min
+          ? _value.min
+          : min // ignore: cast_nullable_to_non_nullable
+              as double?,
+      max: freezed == max
+          ? _value.max
+          : max // ignore: cast_nullable_to_non_nullable
+              as double?,
+      night: freezed == night
+          ? _value.night
+          : night // ignore: cast_nullable_to_non_nullable
+              as double?,
+      eve: freezed == eve
+          ? _value.eve
+          : eve // ignore: cast_nullable_to_non_nullable
+              as double?,
+      morn: freezed == morn
+          ? _value.morn
+          : morn // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TempImpl implements _Temp {
+  const _$TempImpl(
+      {@JsonKey(name: 'day') this.day,
+      @JsonKey(name: 'min') this.min,
+      @JsonKey(name: 'max') this.max,
+      @JsonKey(name: 'night') this.night,
+      @JsonKey(name: 'eve') this.eve,
+      @JsonKey(name: 'morn') this.morn});
+
+  factory _$TempImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TempImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'day')
+  final double? day;
+  @override
+  @JsonKey(name: 'min')
+  final double? min;
+  @override
+  @JsonKey(name: 'max')
+  final double? max;
+  @override
+  @JsonKey(name: 'night')
+  final double? night;
+  @override
+  @JsonKey(name: 'eve')
+  final double? eve;
+  @override
+  @JsonKey(name: 'morn')
+  final double? morn;
+
+  @override
+  String toString() {
+    return 'Temp(day: $day, min: $min, max: $max, night: $night, eve: $eve, morn: $morn)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TempImpl &&
+            (identical(other.day, day) || other.day == day) &&
+            (identical(other.min, min) || other.min == min) &&
+            (identical(other.max, max) || other.max == max) &&
+            (identical(other.night, night) || other.night == night) &&
+            (identical(other.eve, eve) || other.eve == eve) &&
+            (identical(other.morn, morn) || other.morn == morn));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, day, min, max, night, eve, morn);
+
+  /// Create a copy of Temp
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TempImplCopyWith<_$TempImpl> get copyWith =>
+      __$$TempImplCopyWithImpl<_$TempImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TempImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _Temp implements Temp {
+  const factory _Temp(
+      {@JsonKey(name: 'day') final double? day,
+      @JsonKey(name: 'min') final double? min,
+      @JsonKey(name: 'max') final double? max,
+      @JsonKey(name: 'night') final double? night,
+      @JsonKey(name: 'eve') final double? eve,
+      @JsonKey(name: 'morn') final double? morn}) = _$TempImpl;
+
+  factory _Temp.fromJson(Map<String, dynamic> json) = _$TempImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'day')
+  double? get day;
+  @override
+  @JsonKey(name: 'min')
+  double? get min;
+  @override
+  @JsonKey(name: 'max')
+  double? get max;
+  @override
+  @JsonKey(name: 'night')
+  double? get night;
+  @override
+  @JsonKey(name: 'eve')
+  double? get eve;
+  @override
+  @JsonKey(name: 'morn')
+  double? get morn;
+
+  /// Create a copy of Temp
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TempImplCopyWith<_$TempImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
