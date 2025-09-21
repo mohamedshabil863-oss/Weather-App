@@ -3,7 +3,7 @@
 A clean, modern, and location-aware weather application built with Flutter. This app provides real-time weather data, a 6-day forecast, and detailed daily insights, all presented in a beautiful, dark-themed UI.
 This project was developed as part of a technical assessment, demonstrating best practices in Flutter development, including state management with BLoC, clean architecture principles, and a component-based UI structure.
 
-🌟 ### Features
+## 🌟 Features
 Current Weather Overview: Instantly view the current temperature, weather condition, and key metrics like wind speed, humidity, and pressure for your location.
 
 Automatic Location Detection: The app requires location permission to automatically fetch the user's current position, providing relevant, up-to-the-minute weather data.
@@ -16,11 +16,8 @@ Dynamic UI: The app's UI features custom icons that change based on the weather 
 
 Pull-to-Refresh: Easily refresh the weather data with a simple pull-down gesture.
 
-📸 ### Screenshots
-![Splash UI image](https://app_screenshots/WhatsApp Image 2025-09-22 at 12.27.45 AM (1).jpeg)
 
-
-🛠️ ### Tech Stack & Architecture
+## 🛠️ Tech Stack & Architecture
 This project follows clean architecture principles, separating the application into distinct layers (Data, Domain, Presentation) for better maintainability and scalability.
 
 Framework: Flutter
@@ -37,7 +34,7 @@ Error Handling: Dartz - For functional programming patterns (Either) to handle s
 
 Location Services: Geolocator - To fetch the user's current geographical location.
 
-🚀 ### Getting Started
+## 🚀 Getting Started
 Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
 
 #### Prerequisites
@@ -74,6 +71,8 @@ flutter pub run build_runner build --delete-conflicting-outputs
 Run the application:
 
 flutter run
+
+Apk File Link :- (weather_app.apk)
 
 👤 Author
 Mohamed Shabil Babu PP
