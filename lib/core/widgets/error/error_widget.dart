@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs
 
-
+import 'package:weather_app/core/constants/app_types.dart';
 import 'package:weather_app/core/extensions/typography_extension.dart';
 import 'package:weather_app/imports_bindings.dart';
 
@@ -9,7 +9,8 @@ class ErrorUi extends StatefulWidget {
   ///* For using 500 Server Error Widget
   factory ErrorUi.server({CallVoid? onTap, bool showButton = true}) {
     return ErrorUi._(
-      subtitle: "Oops! Something went wrong. We're on it. Please try again later.",
+      subtitle:
+          "Oops! Something went wrong. We're on it. Please try again later.",
       img: 'assets/images/svg/server_error_img.svg',
       title: 'Internal server error',
       buttonTitle: showButton ? 'Retry' : '',
@@ -18,9 +19,11 @@ class ErrorUi extends StatefulWidget {
   }
 
   ///* For using 404 Client Error Widget
-  factory ErrorUi.notFound({CallVoid? onTap, bool showButton = true, String? text}) {
+  factory ErrorUi.notFound(
+      {CallVoid? onTap, bool showButton = true, String? text}) {
     return ErrorUi._(
-      subtitle: 'We’re sorry, the page you requested could not be found. Please go back to the homepage!',
+      subtitle:
+          'We’re sorry, the page you requested could not be found. Please go back to the homepage!',
       img: 'assets/images/svg/not_found_img.svg',
       title: 'Page not found!',
       buttonTitle: text ?? (!showButton ? '' : 'Continue shopping'),
@@ -43,7 +46,7 @@ class ErrorUi extends StatefulWidget {
   factory ErrorUi.network({CallVoid? onTap, bool showButton = true}) {
     return ErrorUi._(
       subtitle: 'Could not connect to the network. Please check your internet',
-      img: 'assets/images/svg/internet_img.svg',
+      img: 'assets/images/png/no-wifi.png',
       buttonTitle: !showButton ? '' : 'Retry',
       onTap: onTap,
     );
@@ -108,9 +111,9 @@ class _ErrorUiState extends State<ErrorUi> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.asset(
+              Image.asset(
                 widget.img ?? '',
-                fit: BoxFit.cover,
+                fit: BoxFit.fill,
                 height: widget.imageHeight ?? constraints.maxHeight * 0.3,
                 width: constraints.maxWidth * 0.4,
               ),
@@ -125,7 +128,7 @@ class _ErrorUiState extends State<ErrorUi> {
                 widget.subtitle ?? '',
                 textAlign: TextAlign.center,
                 style: AppStyles.text12Px.w400.copyWith(
-                  color: AppColors.redF14949,
+                  color: AppColors.light,
                 ),
               ).pxy(x: constraints.maxWidth * 0.15),
               18.verticalSpace,
@@ -133,7 +136,8 @@ class _ErrorUiState extends State<ErrorUi> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: InkWell(
-                    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+                    overlayColor:
+                        const WidgetStatePropertyAll(Colors.transparent),
                     onTap: widget.onTap,
                     child: ColoredBox(
                       color: AppColors.redF14949,

@@ -55,9 +55,7 @@ class AppExitConfirmationDialog extends StatelessWidget {
               14.horizontalSpace,
               Expanded(
                 child: GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop(true);
-                  },
+                  onTap: SystemNavigator.pop,
                   child: Container(
                     height: 40.h,
                     width: context.width,
