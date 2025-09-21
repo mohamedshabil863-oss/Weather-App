@@ -6,7 +6,7 @@ import 'package:weather_app/imports_bindings.dart';
 abstract class Dialogs {
   ///Show snackbar withoud context
   static Future<void> showSnack([String? msg]) async {
-    ScaffoldMessenger.of(App.navKey.currentContext!).showSnackBar(
+    ScaffoldMessenger.of(Feggy.navKey.currentContext!).showSnackBar(
       SnackBar(
         content: Text(msg ?? 'Something went wrong! Please try again later.'),
       ),
