@@ -23,9 +23,12 @@ class _SplashViewState extends State<SplashView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.primaryColor,
       body: Text(
         'Weather App',
-        style: AppStyles.text24Px.w600.dark,
+        style: AppStyles.text24Px.w600.copyWith(
+          color: AppColors.orangeE98B00,
+        ),
       ).center,
     );
   }

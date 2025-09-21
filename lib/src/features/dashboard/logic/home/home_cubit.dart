@@ -7,6 +7,19 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(const HomeState());
 
   Future<void> getWeatherForecast() async {
+    final connectionChecker = InternetConnectionChecker();
+    // 3. Check for internet access using the new package
+    final isConnected = await connectionChecker.hasConnection;
+
+    if (!isConnected) {
+      // If no internet, emit a network failure state and stop.
+      emit(
+        state.copyWith(
+          weatherForecast: some(left(const ApiException.network())),
+        ),
+      );
+      return;
+    }
     emit(state.copyWith(isLoading: true, weatherForecast: none()));
     final position = await Geolocator.getCurrentPosition(
       desiredAccuracy: LocationAccuracy.high,

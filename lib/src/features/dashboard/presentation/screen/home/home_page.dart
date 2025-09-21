@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_dynamic_calls
 
 import 'package:weather_app/core/helpers/find_next_days.dart';
+import 'package:weather_app/core/widgets/dialogs/app_exit_confirmation_dialog.dart';
 import 'package:weather_app/core/widgets/error/error_widget.dart';
 import 'package:weather_app/imports_bindings.dart';
 
@@ -21,14 +22,12 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   List<String> days = [];
 
+  /// Using ValueNotifier instead of setState
+  final ValueNotifier<bool> _showAll = ValueNotifier(false);
+
   void fetch() {
     context.read<HomeCubit>().getWeatherForecast();
   }
-
-  final temp = '19';
-
-  /// Using ValueNotifier instead of setState
-  final ValueNotifier<bool> _showAll = ValueNotifier(false);
 
   @override
   void dispose() {
@@ -38,101 +37,123 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.primaryColor,
-      body: BlocBuilder<HomeCubit, HomeState>(
-        buildWhen: (p, c) => p.weatherForecast != c.weatherForecast,
-        builder: (context, state) {
-          return state.weatherForecast.fold(
-            () => const Center(
-              child: CircularProgressIndicator(),
-            ),
-            (t) => t.fold(
-              (l) => l
-                  .maybeWhen(
-                    network: (_) => ErrorUi.network(onTap: fetch),
-                    notFound: (_) => ErrorUi.notFound(onTap: fetch),
-                    server: (_) => ErrorUi.server(onTap: fetch),
-                    orElse: () => ErrorUi.notFound(onTap: fetch),
-                  )
-                  .pOnly(bottom: 100.r),
-              (r) {
-                return SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// City
-                      Text(
-                        state.processedWeatherData?.cityName ?? '',
-                        style: AppStyles.text28Px.w700.light,
-                        textAlign: TextAlign.center,
-                      ).pOnly(top: 80.r).center,
+    return PopScope(
+      canPop: false, // Prevents the app from closing immediately
+      onPopInvoked: (bool didPop) {
+        // didPop will be false since canPop is false
+        if (didPop) return;
+        showDialog<void>(
+          context: context,
+          builder: (context) {
+            return const AppExitConfirmationDialog();
+          },
+        ); // Show your custom dialog
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.primaryColor,
+        body: BlocBuilder<HomeCubit, HomeState>(
+          buildWhen: (p, c) => p.weatherForecast != c.weatherForecast,
+          builder: (context, state) {
+            return state.weatherForecast.fold(
+              () => const Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.orangeE98B00,
+                ),
+              ),
+              (t) => t.fold(
+                (l) => l
+                    .maybeWhen(
+                      network: (_) => ErrorUi.network(onTap: fetch),
+                      notFound: (_) => ErrorUi.notFound(onTap: fetch),
+                      server: (_) => ErrorUi.server(onTap: fetch),
+                      orElse: () => ErrorUi.notFound(onTap: fetch),
+                    )
+                    .pOnly(bottom: 100.r),
+                (r) {
+                  return RefreshIndicator(
+                    onRefresh: () => context
+                        .read<HomeCubit>()
+                        .getWeatherForecast(), // <-- Call your fetch method here
+                    color: AppColors.orangeE98B00,
+                    backgroundColor: AppColors.primaryColor,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          /// City
+                          Text(
+                            state.processedWeatherData?.cityName ?? '',
+                            style: AppStyles.text28Px.w700.light,
+                            textAlign: TextAlign.center,
+                          ).pOnly(top: 80.r).center,
 
-                      /// Date
-                      Text(
-                        DateTime.now().EEEdMMM,
-                        style: AppStyles.text16Px.w400.light,
-                      ).pOnly(top: 5.r, bottom: 10.r).center,
+                          /// Date
+                          Text(
+                            DateTime.now().EEEdMMM,
+                            style: AppStyles.text16Px.w400.light,
+                          ).pOnly(top: 5.r, bottom: 10.r).center,
 
-                      /// Weather icon
-                      Image.asset(
-                        _getImageForWeatherType(state
-                            .processedWeatherData?.todaySummary?.weatherType),
-                        height: 350,
-                        width: 350,
-                        fit: BoxFit.cover,
-                      ).center,
+                          /// Weather icon
+                          Image.asset(
+                            _getImageForWeatherType(state.processedWeatherData
+                                ?.todaySummary?.weatherType),
+                            height: 350,
+                            width: 350,
+                            fit: BoxFit.cover,
+                          ).center,
 
-                      10.verticalSpace,
+                          10.verticalSpace,
 
-                      /// Info cards row
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(15.r),
-                          gradient: const LinearGradient(
-                            colors: [
-                              AppColors.primaryColor, // Top color
-                              AppColors.dark, // Bottom color
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
+                          /// Info cards row
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15.r),
+                              gradient: const LinearGradient(
+                                colors: [
+                                  AppColors.primaryColor, // Top color
+                                  AppColors.dark, // Bottom color
+                                ],
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                InfoCard(
+                                  label: 'Wind',
+                                  value:
+                                      '${state.processedWeatherData?.todaySummary?.windSpeed.toString().substring(0, 3)}km/h',
+                                ),
+                                InfoCard(
+                                  label: 'Temp',
+                                  value:
+                                      '${state.processedWeatherData?.todaySummary?.temp.toString().substring(0, 2)}°C',
+                                ),
+                                InfoCard(
+                                  label: 'Humidiy',
+                                  value:
+                                      '${state.processedWeatherData?.todaySummary?.humidity}%',
+                                ),
+                              ],
+                            ).pad(15.r),
                           ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            InfoCard(
-                              label: 'Wind',
-                              value:
-                                  '${state.processedWeatherData?.todaySummary?.windSpeed.toString().substring(0, 3)}km/h',
-                            ),
-                            InfoCard(
-                              label: 'Temp',
-                              value:
-                                  '${state.processedWeatherData?.todaySummary?.temp.toString().substring(0, 2)}°C',
-                            ),
-                            InfoCard(
-                              label: 'Humidiy',
-                              value:
-                                  '${state.processedWeatherData?.todaySummary?.humidity}%',
-                            ),
-                          ],
-                        ).pad(15.r),
-                      ),
 
-                      30.verticalSpace,
+                          30.verticalSpace,
 
-                      /// Next days data widget
-                      _nextSixDaysDataWidget(
-                          dailyWeatherSummary: state.dailyWeatherSummary),
-                      80.verticalSpace,
-                    ],
-                  ).center.pxy(x: 16.r),
-                );
-              },
-            ),
-          );
-        },
+                          /// Next days data widget
+                          _nextSixDaysDataWidget(
+                              dailyWeatherSummary: state.dailyWeatherSummary),
+                          80.verticalSpace,
+                        ],
+                      ).center.pxy(x: 16.r),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ),
     );
   }
