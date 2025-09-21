@@ -1,6 +1,5 @@
 // ignore_for_file: public_member_api_docs
 
-
 import 'package:weather_app/core/extensions/extension.dart';
 import 'package:weather_app/imports_bindings.dart';
 
@@ -26,7 +25,7 @@ class Button extends StatefulWidget {
       size: size,
       color: switch (isDisabled) {
         true => AppColors.disableColorC7C3BE,
-        false => AppColors.green079930,
+        false => AppColors.dartOrengeColor,
       },
       side: BorderSide.none,
     );
@@ -49,7 +48,7 @@ class Button extends StatefulWidget {
       style: style,
       isDisabled: false,
       color: Colors.transparent,
-      side: const BorderSide(color: AppColors.green079930),
+      side: const BorderSide(color: AppColors.dartOrengeColor),
     );
   }
 
@@ -87,66 +86,60 @@ class _ButtonState extends State<Button> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.maxFinite,
-      child:
-          widget.outlined ?? false
-              ? GestureDetector(
-                onTap: widget.ontap,
-                child: Container(
-                  height: 50.h,
-                  width: context.width,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.disableColorC7C3BE),
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(widget.raduis),
-                  ),
-                  child: Center(
-                    child: Text(
-                      widget.title,
-                      style: widget.style ?? AppStyles.text14Px.w600.primary,
-                    ),
-                  ),
+      child: widget.outlined ?? false
+          ? GestureDetector(
+              onTap: widget.ontap,
+              child: Container(
+                height: 50.h,
+                width: context.width,
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.disableColorC7C3BE),
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(widget.raduis),
                 ),
-              )
-              : GestureDetector(
-                onTap:
-                    (!widget.isLoading && !widget.isDisabled)
-                        ? () => widget.ontap()
-                        : null,
-                child: Container(
-                  height: 50.h,
-                  width: context.width,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color:
-                          widget.isDisabled
-                              ? AppColors.disableColorC7C3BE
-                              : AppColors.green079930,
-                    ),
-                    color:
-                        widget.isDisabled
-                            ? AppColors.disableColorC7C3BE
-                            : AppColors.green079930,
-                    borderRadius: BorderRadius.circular(44.r),
-                  ),
-                  child: Center(
-                    child:
-                        widget.isLoading
-                            // ? const SpinKitThreeBounce(
-                            //   color: Colors.white,
-                            //   size: 20,
-                            // )
-                            ? const CircularProgressIndicator()
-                            : Text(
-                              widget.title,
-                              style:
-                                  widget.style ??
-                                  AppStyles.text16Px.w500.copyWith(
-                                    color: AppColors.light,
-                                  ),
-                            ),
+                child: Center(
+                  child: Text(
+                    widget.title,
+                    style: widget.style ?? AppStyles.text14Px.w600.primary,
                   ),
                 ),
               ),
+            )
+          : GestureDetector(
+              onTap: (!widget.isLoading && !widget.isDisabled)
+                  ? () => widget.ontap()
+                  : null,
+              child: Container(
+                height: 50.h,
+                width: context.width,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: widget.isDisabled
+                        ? AppColors.disableColorC7C3BE
+                        : AppColors.dartOrengeColor,
+                  ),
+                  color: widget.isDisabled
+                      ? AppColors.disableColorC7C3BE
+                      : AppColors.dartOrengeColor,
+                  borderRadius: BorderRadius.circular(44.r),
+                ),
+                child: Center(
+                  child: widget.isLoading
+                      // ? const SpinKitThreeBounce(
+                      //   color: Colors.white,
+                      //   size: 20,
+                      // )
+                      ? const CircularProgressIndicator()
+                      : Text(
+                          widget.title,
+                          style: widget.style ??
+                              AppStyles.text16Px.w500.copyWith(
+                                color: AppColors.light,
+                              ),
+                        ),
+                ),
+              ),
+            ),
       // : ElevatedButton(
       //     onPressed: (!widget.isLoading && !widget.isDisabled) ? () => widget.ontap() : null,
       //     child: widget.isLoading

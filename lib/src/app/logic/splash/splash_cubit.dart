@@ -18,7 +18,7 @@ class SplashCubit extends Cubit<SplashState> {
     await Future.delayed(const Duration(seconds: 3));
     // This code will run after the 3-second delay
     App.navKey.currentContext?.pushAndRemoveUntil(
-      const HomePage(),
+      const AllowLocationPage(),
     );
   }
 }
