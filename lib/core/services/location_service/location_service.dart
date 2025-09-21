@@ -1,4 +1,5 @@
 
+import 'package:geocoding/geocoding.dart';
 import 'package:weather_app/imports_bindings.dart';
 
 ///
@@ -60,17 +61,36 @@ class LocationService {
     return false;
   }
 
-  //*Handling
-  // Future<List<Placemark>> currentLocation() async {
-  //   try {
-  //     final position = await _getPostion();
-  //     return await placemarkFromCoordinates(position.latitude, position.longitude);
-  //   } catch (e) {
-  //     write('location error is : $e');
-  //     if (_errorMsg == '$e') {
-  //       rethrow;
-  //     }
-  //     throw 'Something went wrong ! please try again later .';
-  //   }
-  // }
+
+  ///* Get Location Name fetching Method
+  Future<String> getLocationName(double latitude, double longitude) async {
+    try {
+      // Use the geocoding package to reverse geocode the coordinates
+      final placemarks = await placemarkFromCoordinates(latitude, longitude);
+
+      // Check if any placemarks were found
+      if (placemarks.isNotEmpty) {
+        // Get the first placemark from the list
+        final place = placemarks[0];
+
+        // You can access different parts of the address.
+        // Here, we're combining the city (locality) and country.
+        // Other useful properties: place.street, place.postalCode, place.administrativeArea (state)
+        final city = place.locality ?? '';
+        final country = place.country ?? '';
+
+        // Return a formatted string, handling cases where one part might be missing
+        if (city.isNotEmpty && country.isNotEmpty) {
+          return '$city, $country';
+        } else {
+          return city.isNotEmpty ? city : country;
+        }
+      } else {
+        return 'No address found for coordinates';
+      }
+    } catch (e) {
+      debugPrint('Error getting location name: $e');
+      return 'Error finding location';
+    }
+  }
 }

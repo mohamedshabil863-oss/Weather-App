@@ -9,152 +9,65 @@ part of 'weather_forecast_entity.dart';
 _$WeatherForecastEntityImpl _$$WeatherForecastEntityImplFromJson(
         Map<String, dynamic> json) =>
     _$WeatherForecastEntityImpl(
-      cod: json['cod'] as String?,
-      message: (json['message'] as num?)?.toInt(),
-      cnt: (json['cnt'] as num?)?.toInt(),
-      list: (json['list'] as List<dynamic>?)
-          ?.map((e) => ListElement.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      city: json['city'] == null
+      lat: (json['lat'] as num?)?.toDouble(),
+      lon: (json['lon'] as num?)?.toDouble(),
+      timezone: json['timezone'] as String?,
+      timezoneOffset: (json['timezone_offset'] as num?)?.toInt(),
+      current: json['current'] == null
           ? null
-          : City.fromJson(json['city'] as Map<String, dynamic>),
+          : Current.fromJson(json['current'] as Map<String, dynamic>),
+      daily: (json['daily'] as List<dynamic>?)
+          ?.map((e) => Daily.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$WeatherForecastEntityImplToJson(
         _$WeatherForecastEntityImpl instance) =>
     <String, dynamic>{
-      'cod': instance.cod,
-      'message': instance.message,
-      'cnt': instance.cnt,
-      'list': instance.list,
-      'city': instance.city,
-    };
-
-_$CityImpl _$$CityImplFromJson(Map<String, dynamic> json) => _$CityImpl(
-      id: (json['id'] as num?)?.toInt(),
-      name: json['name'] as String?,
-      coord: json['coord'] == null
-          ? null
-          : Coord.fromJson(json['coord'] as Map<String, dynamic>),
-      country: json['country'] as String?,
-      population: (json['population'] as num?)?.toInt(),
-      timezone: (json['timezone'] as num?)?.toInt(),
-      sunrise: (json['sunrise'] as num?)?.toInt(),
-      sunset: (json['sunset'] as num?)?.toInt(),
-    );
-
-Map<String, dynamic> _$$CityImplToJson(_$CityImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'coord': instance.coord,
-      'country': instance.country,
-      'population': instance.population,
-      'timezone': instance.timezone,
-      'sunrise': instance.sunrise,
-      'sunset': instance.sunset,
-    };
-
-_$CoordImpl _$$CoordImplFromJson(Map<String, dynamic> json) => _$CoordImpl(
-      lat: (json['lat'] as num?)?.toDouble(),
-      lon: (json['lon'] as num?)?.toDouble(),
-    );
-
-Map<String, dynamic> _$$CoordImplToJson(_$CoordImpl instance) =>
-    <String, dynamic>{
       'lat': instance.lat,
       'lon': instance.lon,
+      'timezone': instance.timezone,
+      'timezone_offset': instance.timezoneOffset,
+      'current': instance.current,
+      'daily': instance.daily,
     };
 
-_$ListElementImpl _$$ListElementImplFromJson(Map<String, dynamic> json) =>
-    _$ListElementImpl(
+_$CurrentImpl _$$CurrentImplFromJson(Map<String, dynamic> json) =>
+    _$CurrentImpl(
       dt: (json['dt'] as num?)?.toInt(),
-      main: json['main'] == null
-          ? null
-          : Main.fromJson(json['main'] as Map<String, dynamic>),
+      sunrise: (json['sunrise'] as num?)?.toInt(),
+      sunset: (json['sunset'] as num?)?.toInt(),
+      temp: (json['temp'] as num?)?.toDouble(),
+      feelsLike: (json['feels_like'] as num?)?.toDouble(),
+      pressure: (json['pressure'] as num?)?.toInt(),
+      humidity: (json['humidity'] as num?)?.toInt(),
+      dewPoint: (json['dew_point'] as num?)?.toDouble(),
+      uvi: (json['uvi'] as num?)?.toInt(),
+      clouds: (json['clouds'] as num?)?.toInt(),
+      visibility: (json['visibility'] as num?)?.toInt(),
+      windSpeed: (json['wind_speed'] as num?)?.toDouble(),
+      windDeg: (json['wind_deg'] as num?)?.toInt(),
       weather: (json['weather'] as List<dynamic>?)
           ?.map((e) => Weather.fromJson(e as Map<String, dynamic>))
           .toList(),
-      clouds: json['clouds'] == null
-          ? null
-          : Clouds.fromJson(json['clouds'] as Map<String, dynamic>),
-      wind: json['wind'] == null
-          ? null
-          : Wind.fromJson(json['wind'] as Map<String, dynamic>),
-      visibility: (json['visibility'] as num?)?.toInt(),
-      pop: (json['pop'] as num?)?.toDouble(),
-      rain: json['rain'] == null
-          ? null
-          : Rain.fromJson(json['rain'] as Map<String, dynamic>),
-      sys: json['sys'] == null
-          ? null
-          : Sys.fromJson(json['sys'] as Map<String, dynamic>),
-      dtTxt: json['dt_txt'] as String?,
     );
 
-Map<String, dynamic> _$$ListElementImplToJson(_$ListElementImpl instance) =>
+Map<String, dynamic> _$$CurrentImplToJson(_$CurrentImpl instance) =>
     <String, dynamic>{
       'dt': instance.dt,
-      'main': instance.main,
-      'weather': instance.weather,
-      'clouds': instance.clouds,
-      'wind': instance.wind,
-      'visibility': instance.visibility,
-      'pop': instance.pop,
-      'rain': instance.rain,
-      'sys': instance.sys,
-      'dt_txt': instance.dtTxt,
-    };
-
-_$CloudsImpl _$$CloudsImplFromJson(Map<String, dynamic> json) => _$CloudsImpl(
-      all: (json['all'] as num?)?.toInt(),
-    );
-
-Map<String, dynamic> _$$CloudsImplToJson(_$CloudsImpl instance) =>
-    <String, dynamic>{
-      'all': instance.all,
-    };
-
-_$MainImpl _$$MainImplFromJson(Map<String, dynamic> json) => _$MainImpl(
-      temp: (json['temp'] as num?)?.toDouble(),
-      feelsLike: (json['feels_like'] as num?)?.toDouble(),
-      tempMin: (json['temp_min'] as num?)?.toDouble(),
-      tempMax: (json['temp_max'] as num?)?.toDouble(),
-      pressure: (json['pressure'] as num?)?.toInt(),
-      seaLevel: (json['sea_level'] as num?)?.toInt(),
-      grndLevel: (json['grnd_level'] as num?)?.toInt(),
-      humidity: (json['humidity'] as num?)?.toInt(),
-      tempKf: (json['temp_kf'] as num?)?.toDouble(),
-    );
-
-Map<String, dynamic> _$$MainImplToJson(_$MainImpl instance) =>
-    <String, dynamic>{
+      'sunrise': instance.sunrise,
+      'sunset': instance.sunset,
       'temp': instance.temp,
       'feels_like': instance.feelsLike,
-      'temp_min': instance.tempMin,
-      'temp_max': instance.tempMax,
       'pressure': instance.pressure,
-      'sea_level': instance.seaLevel,
-      'grnd_level': instance.grndLevel,
       'humidity': instance.humidity,
-      'temp_kf': instance.tempKf,
-    };
-
-_$RainImpl _$$RainImplFromJson(Map<String, dynamic> json) => _$RainImpl(
-      the3H: (json['3h'] as num?)?.toDouble(),
-    );
-
-Map<String, dynamic> _$$RainImplToJson(_$RainImpl instance) =>
-    <String, dynamic>{
-      '3h': instance.the3H,
-    };
-
-_$SysImpl _$$SysImplFromJson(Map<String, dynamic> json) => _$SysImpl(
-      pod: json['pod'] as String?,
-    );
-
-Map<String, dynamic> _$$SysImplToJson(_$SysImpl instance) => <String, dynamic>{
-      'pod': instance.pod,
+      'dew_point': instance.dewPoint,
+      'uvi': instance.uvi,
+      'clouds': instance.clouds,
+      'visibility': instance.visibility,
+      'wind_speed': instance.windSpeed,
+      'wind_deg': instance.windDeg,
+      'weather': instance.weather,
     };
 
 _$WeatherImpl _$$WeatherImplFromJson(Map<String, dynamic> json) =>
@@ -173,15 +86,90 @@ Map<String, dynamic> _$$WeatherImplToJson(_$WeatherImpl instance) =>
       'icon': instance.icon,
     };
 
-_$WindImpl _$$WindImplFromJson(Map<String, dynamic> json) => _$WindImpl(
-      speed: (json['speed'] as num?)?.toDouble(),
-      deg: (json['deg'] as num?)?.toInt(),
-      gust: (json['gust'] as num?)?.toDouble(),
+_$DailyImpl _$$DailyImplFromJson(Map<String, dynamic> json) => _$DailyImpl(
+      dt: (json['dt'] as num?)?.toInt(),
+      sunrise: (json['sunrise'] as num?)?.toInt(),
+      sunset: (json['sunset'] as num?)?.toInt(),
+      moonrise: (json['moonrise'] as num?)?.toInt(),
+      moonset: (json['moonset'] as num?)?.toInt(),
+      moonPhase: (json['moon_phase'] as num?)?.toDouble(),
+      summary: json['summary'] as String?,
+      temp: json['temp'] == null
+          ? null
+          : Temp.fromJson(json['temp'] as Map<String, dynamic>),
+      feelsLike: json['feels_like'] == null
+          ? null
+          : FeelsLike.fromJson(json['feels_like'] as Map<String, dynamic>),
+      pressure: (json['pressure'] as num?)?.toInt(),
+      humidity: (json['humidity'] as num?)?.toInt(),
+      dewPoint: (json['dew_point'] as num?)?.toDouble(),
+      windSpeed: (json['wind_speed'] as num?)?.toDouble(),
+      windDeg: (json['wind_deg'] as num?)?.toInt(),
+      windGust: (json['wind_gust'] as num?)?.toDouble(),
+      weather: (json['weather'] as List<dynamic>?)
+          ?.map((e) => Weather.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      clouds: (json['clouds'] as num?)?.toInt(),
+      pop: (json['pop'] as num?)?.toDouble(),
+      rain: (json['rain'] as num?)?.toDouble(),
+      uvi: (json['uvi'] as num?)?.toDouble(),
     );
 
-Map<String, dynamic> _$$WindImplToJson(_$WindImpl instance) =>
+Map<String, dynamic> _$$DailyImplToJson(_$DailyImpl instance) =>
     <String, dynamic>{
-      'speed': instance.speed,
-      'deg': instance.deg,
-      'gust': instance.gust,
+      'dt': instance.dt,
+      'sunrise': instance.sunrise,
+      'sunset': instance.sunset,
+      'moonrise': instance.moonrise,
+      'moonset': instance.moonset,
+      'moon_phase': instance.moonPhase,
+      'summary': instance.summary,
+      'temp': instance.temp,
+      'feels_like': instance.feelsLike,
+      'pressure': instance.pressure,
+      'humidity': instance.humidity,
+      'dew_point': instance.dewPoint,
+      'wind_speed': instance.windSpeed,
+      'wind_deg': instance.windDeg,
+      'wind_gust': instance.windGust,
+      'weather': instance.weather,
+      'clouds': instance.clouds,
+      'pop': instance.pop,
+      'rain': instance.rain,
+      'uvi': instance.uvi,
+    };
+
+_$FeelsLikeImpl _$$FeelsLikeImplFromJson(Map<String, dynamic> json) =>
+    _$FeelsLikeImpl(
+      day: (json['day'] as num?)?.toDouble(),
+      night: (json['night'] as num?)?.toDouble(),
+      eve: (json['eve'] as num?)?.toDouble(),
+      morn: (json['morn'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$$FeelsLikeImplToJson(_$FeelsLikeImpl instance) =>
+    <String, dynamic>{
+      'day': instance.day,
+      'night': instance.night,
+      'eve': instance.eve,
+      'morn': instance.morn,
+    };
+
+_$TempImpl _$$TempImplFromJson(Map<String, dynamic> json) => _$TempImpl(
+      day: (json['day'] as num?)?.toDouble(),
+      min: (json['min'] as num?)?.toDouble(),
+      max: (json['max'] as num?)?.toDouble(),
+      night: (json['night'] as num?)?.toDouble(),
+      eve: (json['eve'] as num?)?.toDouble(),
+      morn: (json['morn'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$$TempImplToJson(_$TempImpl instance) =>
+    <String, dynamic>{
+      'day': instance.day,
+      'min': instance.min,
+      'max': instance.max,
+      'night': instance.night,
+      'eve': instance.eve,
+      'morn': instance.morn,
     };
