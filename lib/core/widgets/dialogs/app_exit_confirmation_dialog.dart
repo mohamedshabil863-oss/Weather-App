@@ -32,7 +32,7 @@ class AppExitConfirmationDialog extends StatelessWidget {
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.blueAccent,
-                    side: const BorderSide(color: AppColors.primaryColorF1AE49),
+                    side: const BorderSide(color: AppColors.primaryColor),
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.r,
                       vertical: 10.r,
@@ -47,7 +47,7 @@ class AppExitConfirmationDialog extends StatelessWidget {
                   child: Text(
                     'Cancel',
                     style: AppStyles.text16Px.w500.copyWith(
-                      color: AppColors.primaryColorF1AE49,
+                      color: AppColors.primaryColor,
                     ),
                   ),
                 ),
@@ -63,7 +63,7 @@ class AppExitConfirmationDialog extends StatelessWidget {
                     width: context.width,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18.r),
-                      color: AppColors.primaryColorF1AE49,
+                      color: AppColors.primaryColor,
                     ),
                     child: Center(
                       child: Text(
