@@ -43,7 +43,7 @@ You must have the Flutter SDK installed on your machine. For instructions, see t
 #### Installation
 Clone the repository:
 
-git clone [https://github.com/your-username/Weather-App.git](https://github.com/mohamedshabil863-oss/Weather-App)
+git clone [https://github.com/mohamedshabil863-oss/Weather-App.git](https://github.com/mohamedshabil863-oss/Weather-App)
 cd Weather-App
 
 Install dependencies:
