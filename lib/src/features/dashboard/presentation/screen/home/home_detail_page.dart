@@ -2,7 +2,7 @@ import 'package:weather_app/imports_bindings.dart';
 
 class HomeDetailPage extends StatelessWidget {
   const HomeDetailPage(
-      {required this.dailyWeatherSummary, required this.day, super.key});
+      {required this.dailyWeatherSummary, required this.day, super.key,});
 
   final DailyWeatherSummary? dailyWeatherSummary;
   final String? day;
@@ -20,7 +20,7 @@ class HomeDetailPage extends StatelessWidget {
 
           /// Weather icon
           Image.asset(
-            _getImageForWeatherType(dailyWeatherSummary?.weatherType),
+            getImageForWeatherType(dailyWeatherSummary?.weatherType),
             height: 350,
             width: 350,
             fit: BoxFit.cover,
@@ -64,23 +64,5 @@ class HomeDetailPage extends StatelessWidget {
         ],
       ).pxy(x: 16.r),
     );
-  }
-
-  // --- NEW: Helper to get image asset based on weather type ---
-  String _getImageForWeatherType(WeatherType? type) {
-    switch (type) {
-      case WeatherType.sun:
-        return 'assets/images/png/sun 12.43.33 AM.png';
-      case WeatherType.cloudy:
-        return 'assets/images/png/cloudy.png';
-      case WeatherType.rain:
-        return 'assets/images/png/rain (1).png';
-      case WeatherType.rainWithSun:
-        return 'assets/images/png/rain_with_sun.png';
-      case WeatherType.thunderstorm:
-        return 'assets/images/png/thunderstorm.png';
-      default:
-        return 'assets/images/png/cloudy.png'; // A safe default
-    }
   }
 }

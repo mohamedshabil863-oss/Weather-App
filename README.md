@@ -72,9 +72,10 @@ Run the application:
 
 flutter run
 
-Apk File Link :- (weather_app.apk)
+## 📲 Download APK
+You can download and install the latest release from Github.
 
-👤 Author
+## 👤 Author
 Mohamed Shabil Babu PP
 
 GitHub: [Mohamed Shabil](https://github.com/mohamedshabil863-oss)

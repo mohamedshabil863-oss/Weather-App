@@ -2,7 +2,7 @@
 enum WeatherType {
   thunderstorm,
   rain,
-  rainWithSun, // Specifically for showers
+  rainWithSun,
   sun,
   cloudy,
 }
@@ -32,4 +32,27 @@ WeatherType getWeatherTypeFromId(int weatherId) {
   }
   // As a fallback, default to cloudy for any other codes
   return WeatherType.cloudy;
+}
+
+
+/// A helper function that returns the local image asset path for a given WeatherType.
+String getImageForWeatherType(WeatherType? type) {
+  switch (type) {
+    case WeatherType.sun:
+      // Recommended filename: 'sun.png'
+      return 'assets/images/png/sun.png'; 
+    case WeatherType.cloudy:
+      return 'assets/images/png/cloudy.png';
+    case WeatherType.rain:
+       // Recommended filename: 'rain.png'
+      return 'assets/images/png/rain.png';
+    case WeatherType.rainWithSun:
+      return 'assets/images/png/rain_with_sun.png';
+    case WeatherType.thunderstorm:
+      return 'assets/images/png/thunderstorm.png';
+    // ignore: no_default_cases
+    default:
+      // A safe default image
+      return 'assets/images/png/cloudy.png'; 
+  }
 }
