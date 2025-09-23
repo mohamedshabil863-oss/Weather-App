@@ -7,15 +7,7 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   //* ⚙️ widget binding
   WidgetsFlutterBinding.ensureInitialized();
 
-  //* 🍪📦  session configuration
-  HydratedBloc.storage = await HydratedStorage.build(
-    storageDirectory: kIsWeb
-        ? HydratedStorage.webStorageDirectory
-        : await getApplicationDocumentsDirectory(),
-  );
-
   //* 🏃 for integrate initial widget
-  
   runApp(
     await builder(),
   );

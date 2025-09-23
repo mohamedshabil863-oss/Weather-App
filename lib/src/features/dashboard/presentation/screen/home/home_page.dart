@@ -1,6 +1,5 @@
-// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: avoid_dynamic_calls, no_default_cases
 
-import 'package:weather_app/core/helpers/find_next_days.dart';
 import 'package:weather_app/core/widgets/dialogs/app_exit_confirmation_dialog.dart';
 import 'package:weather_app/core/widgets/error/error_widget.dart';
 import 'package:weather_app/imports_bindings.dart';
@@ -70,6 +69,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                     )
                     .pOnly(bottom: 100.r),
                 (r) {
+                  final processedData = state.processedWeatherData?.todaySummary;
                   return RefreshIndicator(
                     onRefresh: () => context
                         .read<HomeCubit>()
@@ -95,13 +95,11 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
                           /// Weather icon
                           Image.asset(
-                            _getImageForWeatherType(state.processedWeatherData
-                                ?.todaySummary?.weatherType),
+                            getImageForWeatherType(processedData?.weatherType),
                             height: 350,
                             width: 350,
                             fit: BoxFit.cover,
                           ).center,
-
                           10.verticalSpace,
 
                           /// Info cards row
@@ -123,27 +121,27 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                                 InfoCard(
                                   label: 'Wind',
                                   value:
-                                      '${state.processedWeatherData?.todaySummary?.windSpeed.toString().substring(0, 3)}km/h',
+                                      '${processedData?.windSpeed.toString().substring(0, 3)}km/h',
                                 ),
                                 InfoCard(
                                   label: 'Temp',
                                   value:
-                                      '${state.processedWeatherData?.todaySummary?.temp.toString().substring(0, 2)}°C',
+                                      '${processedData?.temp.toString().substring(0, 2)}°C',
                                 ),
                                 InfoCard(
                                   label: 'Humidiy',
                                   value:
-                                      '${state.processedWeatherData?.todaySummary?.humidity}%',
+                                      '${processedData?.humidity}%',
                                 ),
                               ],
                             ).pad(15.r),
                           ),
-
                           30.verticalSpace,
 
                           /// Next days data widget
                           _nextSixDaysDataWidget(
-                              dailyWeatherSummary: state.dailyWeatherSummary),
+                            dailyWeatherSummary: state.dailyWeatherSummary,
+                          ),
                           80.verticalSpace,
                         ],
                       ).center.pxy(x: 16.r),
@@ -187,7 +185,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
             ),
           ],
         ),
-
         10.verticalSpace,
 
         /// Forecast list with animation
@@ -238,23 +235,5 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         ),
       ],
     );
-  }
-
-  // --- NEW: Helper to get image asset based on weather type ---
-  String _getImageForWeatherType(WeatherType? type) {
-    switch (type) {
-      case WeatherType.sun:
-        return 'assets/images/png/sun 12.43.33 AM.png';
-      case WeatherType.cloudy:
-        return 'assets/images/png/cloudy.png';
-      case WeatherType.rain:
-        return 'assets/images/png/rain (1).png';
-      case WeatherType.rainWithSun:
-        return 'assets/images/png/rain_with_sun.png';
-      case WeatherType.thunderstorm:
-        return 'assets/images/png/thunderstorm.png';
-      default:
-        return 'assets/images/png/cloudy.png'; // A safe default
-    }
   }
 }
